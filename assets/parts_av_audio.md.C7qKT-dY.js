@@ -1,0 +1,1 @@
+import{_ as a,o as t,c as e}from"./chunks/framework.Cxjh5P31.js";const m=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"parts/av/audio.md","filePath":"parts/av/audio.md","lastUpdated":1789979733000}'),o={name:"parts/av/audio.md"};function r(s,d,c,n,p,i){return t(),e("div")}const f=a(o,[["render",r]]);export{m as __pageData,f as default};

@@ -1,0 +1,1 @@
+import{_ as e,o as t,c as a}from"./chunks/framework.Cxjh5P31.js";const m=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"parts/av/video.md","filePath":"parts/av/video.md","lastUpdated":1789979733000}'),o={name:"parts/av/video.md"};function r(s,d,c,n,p,i){return t(),a("div")}const v=e(o,[["render",r]]);export{m as __pageData,v as default};
