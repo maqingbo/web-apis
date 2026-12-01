@@ -20,6 +20,8 @@ git commit -m 'deploy'
 # git push -f git@github.com:<USERNAME>/<USERNAME>.github.io.git master
 
 # 如果发布到 https://<USERNAME>.github.io/<REPO>
-git push -f git@github.com:maqingbo/web-apis.git master:gh-pages
+# 用 HEAD:gh-pages 而非 master:gh-pages：本机 init.defaultBranch 可能是 main，
+# 写死分支名会导致 "src refspec master does not match any" 而部署失败。
+git push -f git@github.com:maqingbo/web-apis.git HEAD:gh-pages
 
 cd -
