@@ -21,6 +21,7 @@ export default defineConfig({
     'parts/performance/README.md': 'parts/performance/index.md',
     'parts/security/README.md': 'parts/security/index.md',
     'parts/device/README.md': 'parts/device/index.md',
+    'parts/server/README.md': 'parts/server/index.md',
     'parts/webApis/README.md': 'parts/webApis/index.md'
   },
   title: 'Web API 知识地图',
@@ -126,7 +127,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '客户端存储',
+        text: '数据存储与缓存',
         collapsed: false,
         items: [
           { text: '概览', link: '/parts/storage/' },
@@ -136,7 +137,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '绘制图形',
+        text: '图形绘制',
         collapsed: false,
         items: [
           { text: '概览', link: '/parts/draw/' },
@@ -150,7 +151,7 @@ export default defineConfig({
         ]
       },
       {
-        text: '音频视频',
+        text: '音频与视频',
         collapsed: false,
         items: [
           { text: '概览', link: '/parts/av/' },
@@ -192,6 +193,13 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: '概览', link: '/parts/device/' }
+        ]
+      },
+      {
+        text: '服务端与系统底层',
+        collapsed: false,
+        items: [
+          { text: '概览', link: '/parts/server/' }
         ]
       }
     ]

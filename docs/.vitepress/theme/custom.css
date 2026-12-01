@@ -1,0 +1,20 @@
+/**
+ * 图片放大（medium-zoom）层级修正
+ *
+ * medium-zoom 会把「克隆出的放大图」和「背景遮罩」直接 append 到 document.body，
+ * 但库刻意不给它们设置 z-index（见 medium-zoom README 的 Debugging 一节），
+ * 两者停留在 z-index: auto 层，于是被 VitePress 的侧边栏
+ * (--vp-z-index-sidebar: 桌面 25 / 移动 60)、顶部导航 (30) 等元素盖住。
+ *
+ * 站点内较高的布局层为「跳过链接」999 与本地搜索弹窗 100
+ * （弹窗内部的 1000/1001 受父级层叠上下文约束，对外等效为 100），
+ * 故统一抬到 2000 以上。
+ * !important 用于压过克隆图片从原 <img> 继承来的 inline z-index。
+ */
+.medium-zoom-overlay {
+  z-index: 2000;
+}
+
+.medium-zoom-image--opened {
+  z-index: 2001 !important;
+}

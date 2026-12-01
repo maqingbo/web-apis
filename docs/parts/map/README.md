@@ -1,110 +1,116 @@
 # Web API 知识地图
 
-## Web 平台的边界
+💡 **本项目定位**：系统梳理现代 Web 平台与服务端运行时中的原生 API 体系、底层机制与跨端能力边界。
 
-API（Application Programming Interface，应用程序接口）描述软件组件之间如何交互。它关心的是调用方可以使用什么能力、需要传入什么以及会得到什么，而不要求调用方了解内部实现。
+## 什么是 Web API？（边界划分）
 
-在浏览器中编写 JavaScript 时，实际使用的是两部分能力：
+**API（Application Programming Interface）** 描述软件组件之间如何交互——它只定义“能调用什么、传入什么、返回什么”，而不暴露底层实现。
 
-- **ECMAScript**：JavaScript 语言本身，包括语法、类型、对象、Promise、模块等。
-- **Web API**：浏览器作为宿主环境提供的能力，包括 DOM、Fetch、Storage、Canvas、WebRTC 等。
+在现代 JavaScript 开发中，我们写下的代码实际由两部分能力共同驱动：
 
-过去常用“ECMAScript + DOM + BOM”描述浏览器端 JavaScript。这个说法便于入门，但 BOM 并不是一份统一的正式规范，而是对 `window`、`location`、`navigator`、History 等浏览器能力的历史性统称。现代 Web 平台通常把这些能力放回各自所属的 Web 标准中理解。
+- **ECMAScript（语言核心）**：JavaScript 语法与内建对象（如 `Promise`、`Map`、`ArrayBuffer`、`Intl`），由 Ecma 委员会制定。
+- **Web API（宿主环境能力）**：由运行环境（浏览器或服务端运行时）额外注入的接口（如 `DOM`、`Fetch`、`Streams`、`WebCrypto`）。
 
-Web API 也不同于 GitHub API、地图 API、支付 API 等通过网络提供的第三方服务。浏览器原生 API 是运行环境提供的能力；第三方服务 API 则通常需要通过 Fetch、WebSocket 等浏览器能力访问。
+> **区分两个常见误区：**
+>
+> 1. **告别过时的 “BOM” 概念**：早期教程常用“ECMAScript + DOM + BOM”概括前端 JS，但 BOM（`window`、`location`、`history` 等）并非一份统一规范，现代体系已将它们拆解并归入各自的正式 Web 标准中。
+> 2. **区别于第三方网络 API**：GitHub API、地图 API 或支付接口属于远程业务服务，需借助 `Fetch` 或 `WebSocket` 等原生 Web API 进行通信，不属于平台原生能力。
 
-## 从规范到 JavaScript 对象
+## 底层运作：从纸面规范到 JS 对象
 
-Web API、规范和 JavaScript 对象不是一一对应的关系。它们大致经过以下几层：
+一个 Web API 并不是直接写出来的 JS 函数，它从标准定义到最终可被调用，通常经过四层转化：
 
-| 层次 | 作用 |
-| --- | --- |
-| 规范 | 定义概念、处理算法、接口及不同组件之间的关系 |
-| Web IDL | 描述接口如何暴露给 JavaScript 等语言绑定 |
-| 浏览器实现 | 使用 C++、Rust 等实现规范要求的行为 |
-| JavaScript 绑定 | 将能力暴露为 `window`、Worker 全局对象或其他对象上的接口 |
+| 层级                   | 核心职责                               | 典型表现                               |
+| :--------------------- | :------------------------------------- | :------------------------------------- |
+| **1. 标准规范**        | 定义概念、处理算法、安全限制与状态流转 | WHATWG / W3C 等官方规范文档            |
+| **2. Web IDL**         | 描述接口签名、参数类型及跨语言绑定规则 | 决定方法返回 `Promise` 还是触发事件    |
+| **3. 引擎与宿主实现**  | 底层系统级编码实现规范要求的行为       | 浏览器或运行时用 C++ / Rust / Zig 编写 |
+| **4. JavaScript 绑定** | 将底层能力挂载到全局对象上供开发者调用 | `window.fetch`、`globalThis.crypto` 等 |
 
-一份规范可以定义多个接口，一个 API 也可能依赖多份规范。例如 Fetch 涉及 `fetch()`、`Request`、`Response`、Headers、Streams 和 HTTP 语义；DOM 中的 `EventTarget` 又被大量其他 API 复用。
-
-接口暴露到 JavaScript 后通常表现为对象、属性和方法，并遵循 Web IDL 定义的绑定规则。它们可能使用事件、Promise、回调、迭代器或同步返回值，并不是所有 Web API 都以事件或原型继承作为核心特征。
-
-## 执行环境
-
-学习一个 API 时，首先要确认它在哪种全局环境中可用。
-
-| 环境 | 主要用途 | 典型能力 |
-| --- | --- | --- |
-| `Window` | 页面主线程和用户界面 | DOM、History、Storage、Canvas |
-| Dedicated Worker | 单个页面的后台计算 | Fetch、Streams、IndexedDB |
-| Shared Worker | 多个同源页面共享的后台线程 | 消息通信、共享连接 |
-| Service Worker | 网络代理、离线缓存和后台事件 | Fetch 事件、Cache Storage、Push |
-| Worklet | 渲染或音频管线中的轻量任务 | AudioWorklet、PaintWorklet |
-
-同名接口不一定在所有环境中都存在。MDN 中的“可在 Web Worker 中使用”以及规范中的 `[Exposed]` 信息，描述的就是这种可用范围。
-
-## 能力目录
-
-这里按使用场景组织内容。分类是为了方便学习，不表示各模块彼此独立。
-
-| 领域 | 主要内容 |
-| --- | --- |
-| [平台基础](/parts/fundamentals/) | 执行环境、事件循环、事件、取消操作和通用数据类型 |
-| [文档与界面](/parts/document/) | DOM、HTML、元素、事件以及页面交互 |
-| [网络与数据传输](/parts/getData/) | Fetch、XMLHttpRequest、WebSocket、SSE 和请求生命周期 |
-| [二进制数据与文件](/parts/binary/) | ArrayBuffer、TypedArray、Blob、File 和文件系统能力 |
-| [客户端存储](/parts/storage/) | Web Storage、IndexedDB、Cache Storage 和配额管理 |
-| [图形绘制](/parts/draw/) | Canvas、SVG、WebGL、WebGPU 和图像处理 |
-| [音频与视频](/parts/av/) | 媒体元素、MediaStream、Web Audio 和媒体录制 |
-| [实时通信](/parts/rtc/) | WebRTC、媒体轨道、数据通道和信令 |
-| [后台与并发](/parts/workers/) | Worker、Service Worker、Worklet 和线程间通信 |
-| [性能与观察](/parts/performance/) | Performance Timeline、Observer API 和用户体验指标 |
-| [安全与权限](/parts/security/) | 同源策略、CORS、安全上下文、权限和用户激活 |
-| [设备能力](/parts/device/) | 地理位置、剪贴板、传感器和外部设备访问 |
-
-## API 之间的关系
-
-Web API 更像一张关系网，而不是一棵互斥的分类树。例如：
+**多对多协作关系：** 一份规范往往包含多个接口（例如 Fetch 规范同时定义了 `fetch()`、`Request`、`Response` 和 `Headers`）；而一个高阶 API 也常依赖多项底层规范：
 
 ```text
-Fetch ──> Request / Response ──> Streams / Blob
-Service Worker ──> Fetch 事件 ──> Cache Storage
-MediaStream ──> MediaRecorder ──> Blob
-WebRTC ──> MediaStream / RTCDataChannel
-Canvas ──> ImageBitmap / Blob
+Fetch ──────────> Request / Response ──> Streams / Blob
+Service Worker ─> Fetch 事件 ──────────> Cache Storage
+MediaStream ────> MediaRecorder ───────> Blob
+WebRTC ─────────> MediaStream / RTCDataChannel
+Canvas ─────────> ImageBitmap / Blob
 ```
 
-其中一些能力还会跨越语言和平台边界。Promise 属于 ECMAScript，但大量 Web API 使用 Promise 表达异步结果；HTTP 由 IETF 标准定义，而 Fetch 规定浏览器如何把 HTTP 等网络能力暴露给 Web 应用。
+## 标准从哪里来？
 
-## 学习一个 API 时关注什么
+Web 平台标准由多个国际组织按领域分工维护，同时包含孵化提案与厂商扩展：
 
-除了记住属性和方法，还应该回答以下问题：
+- **[WHATWG](https://whatwg.org)**：维护 `HTML`、`DOM`、`Fetch`、`URL`、`Streams`、`Storage`、`WebSockets` 等 Living Standards（持续演进的活标准）。
+- **[W3C](https://w3.org)**：发布 `WebRTC`、`Web Audio`、`Web Crypto`、`IndexedDB`、`Pointer Events`、`Web Authentication` 等正式标准与草案。
+- **[WICG](https://wicg.io)**：W3C 旗下的孵化器社区组，用于孵化新的 Web 平台实验性能力（如 `File System Access`、`WebBluetooth`），提案成熟后才会进入正式标准轨道。
+- **[Ecma TC39](https://tc39.es)**：维护 `ECMAScript` 语言标准。虽不直接负责浏览器 API，但其内建能力（如 `Promise`、`ArrayBuffer`）是 Web API 运转的基础。
+- **[Ecma TC55 (WinterTC)](https://wintertc.org)**：同样隶属于 Ecma，负责制定非浏览器服务端 JS 运行时的最小公共 Web API 互操作标准。
+- **[IETF](https://ietf.org)**：维护 `HTTP`、`WebSocket` 协议、`QUIC` 等底层互联网传输协议标准。
+- **[Khronos Group](https://khronos.org)**：维护 `WebGL` 等底层图形与硬件加速标准。
 
-1. 它解决什么问题，与已有 API 是替代、补充还是依赖关系？
-2. 它暴露在 `Window`、Worker 还是其他执行环境？
-3. 它使用同步返回值、Promise、事件还是 Streams？如何取消？
-4. 它是否要求 HTTPS、安全上下文、用户授权或用户激活？
-5. 它受同源策略、CORS、CSP 或 Permissions Policy 的哪些限制？
-6. 它涉及哪些资源生命周期，使用完是否需要关闭、释放或撤销？
-7. 浏览器兼容性、降级方案和服务端配合要求是什么？
+> 标准状态与实验性提案会持续演进，因此本文不维护某一静态时点的完整规范数量。查阅具体 API 时，请以对应官方规范、MDN 兼容性数据（BCD）及目标运行时的实际实现状态为准。
 
-这套问题比孤立地记忆接口更容易建立稳定的知识体系。
+## 执行环境/宿主环境（Host Environment）
 
-## 标准从哪里来
+学习任何一个 API 前，**首要动作是确认它在哪种全局作用域（`globalThis`）中可用**。同名接口在不同环境中可能表现不同，甚至完全不存在（对应规范中的 `[Exposed]` 标记）。
 
-Web apis 由多个组织共同维护。
+### 1. 浏览器端执行环境
 
-- [WHATWG](https://spec.whatwg.org/)：维护 HTML、DOM、Fetch、URL、Streams、Storage 等 Living Standards。
-- [W3C](https://www.w3.org/TR/?tag=webapi)：发布 WebRTC、Web Audio、Pointer Events、Web Authentication 等标准和草案。
-- [TC39](https://tc39.es/)：维护 ECMAScript 语言标准。它不负责浏览器 API，但语言能力与 Web API 经常共同使用。
-- [IETF](https://www.ietf.org/standards/)：维护 HTTP、WebSocket 等互联网协议标准。
-- [Khronos Group](https://www.khronos.org/webgl/)：维护 WebGL 等图形标准。
-- [WICG](https://wicg.io/)：用于孵化新的 Web 平台能力，其中的提案不一定会成为稳定标准。
+| 执行环境             | 定位与主要用途                        | 典型可用能力                               |
+| :------------------- | :------------------------------------ | :----------------------------------------- |
+| **`Window`**         | 页面主线程与用户界面交互              | DOM、CSSOM、History、Web Storage、Canvas   |
+| **Dedicated Worker** | 单个页面的后台多线程计算（不阻塞 UI） | Fetch、Streams、IndexedDB、WebCrypto       |
+| **Shared Worker**    | 多个同源页面共享的后台通信线程        | 跨标签页消息通信、共享网络连接             |
+| **Service Worker**   | 独立于页面的网络代理与离线缓存层      | 拦截 Fetch 事件、Cache Storage、Push 推送  |
+| **Worklet**          | 嵌入渲染或音频管线的超轻量级钩子      | `AudioWorklet`（音频处理）、`PaintWorklet` |
 
-标准状态会持续变化，因此本文不维护某一时点的完整规范数量。查阅 API 时应以对应规范、MDN 兼容性数据和浏览器实现状态为准。
+### 2. 服务端与边缘运行时（兼容 Web 标准）
 
-## 参考
+随着 **WinterTC (Ecma TC55)** 互操作标准的推进，**Node.js、Deno、Bun、Cloudflare `workerd`** 等非浏览器运行时也原生实现了大量核心 Web API（如 `fetch`、`Streams`、`WebCrypto`、`WebSocket`、`URL`），但**不包含**依赖图形界面的 `DOM`、`Window` 或 `WebAudio`。
 
-- [Web API 接口参考 - MDN](https://developer.mozilla.org/zh-CN/docs/Web/API)
-- [JavaScript 技术概览 - MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/JavaScript_technologies_overview)
-- [Web IDL Standard](https://webidl.spec.whatwg.org/)
-- [HTML Standard](https://html.spec.whatwg.org/)
+## 全景图与能力目录
+
+### 1. 标准源头与跨端能力全景图
+
+![Web API 分类整理全景图](./WebAPIS.png)
+
+### 2. 按使用场景划分的 13 大能力目录
+
+> 💡 分类旨在建立结构化的学习路径，实际开发中各模块经常交叉组合使用。
+
+| 领域                               | 主要内容                                                                                             |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [平台基础](/parts/fundamentals/)   | 执行环境、事件循环、事件（EventTarget）、定时器、URL 解析、取消操作（AbortController）和通用数据类型 |
+| [文档与界面](/parts/document/)     | DOM、HTML、Web Components、Shadow DOM、CSSOM、视图窗口以及页面交互                                   |
+| [网络与数据传输](/parts/getData/)  | Fetch、XMLHttpRequest、WebSocket、SSE（EventSource）、WebTransport、FormData 和请求生命周期          |
+| [二进制数据与文件](/parts/binary/) | ArrayBuffer、TypedArray、Blob、File、文本编解码（TextEncoder/Decoder）、流（Streams）和文件系统能力  |
+| [数据存储与缓存](/parts/storage/)  | Web Storage、IndexedDB、Cache Storage、Cookie 管理和存储配额管理                                     |
+| [图形绘制](/parts/draw/)           | Canvas 2D、OffscreenCanvas、SVG、WebGL、WebGPU 和图像数据处理                                        |
+| [音频与视频](/parts/av/)           | 媒体元素（Audio/Video）、MediaStream、Web Audio、WebCodecs 和媒体录制                                |
+| [实时通信](/parts/rtc/)            | WebRTC、媒体轨道、数据通道（RTCDataChannel）、点对点连接和信令                                       |
+| [后台与并发](/parts/workers/)      | Web Worker、Service Worker、Worklet、SharedArrayBuffer、Atomics 和线程间通信                         |
+| [性能与观察](/parts/performance/)  | Performance Timeline、各类 Observer API（Intersection/Resize/Mutation）和用户体验指标                |
+| [安全与权限](/parts/security/)     | 同源策略、CORS、安全上下文、Web Crypto（加密）、WebAuthn、权限模型和用户激活                         |
+| [设备能力](/parts/device/)         | 地理位置、剪贴板、屏幕唤醒、传感器（方向/加速度）和外部硬件访问（Bluetooth/USB/Serial）              |
+| [服务端与系统底层](/parts/server/) | 环境变量、文件系统 I/O、底层网络套接字（TCP/UDP Sockets）、子进程管理和运行时互操作标准（WinterTC）  |
+
+## 方法论：学习一个 API 的 7 个核心问题
+
+与其孤立地死记硬背属性和方法，不如在学习每个新 API 时按以下清单逐一拆解，可事半功倍：
+
+1. **定位与替代**：它解决什么核心痛点？与已有 API 是替代、补充还是依赖关系？
+2. **宿主作用域**：它暴露在 `Window`、Worker 还是服务端运行时中？（查看 `[Exposed]` 范围）
+3. **异步与取消模型**：它采用同步返回、Promise、事件监听还是 Streams 流？如何通过 `AbortSignal` 中断？
+4. **安全前提**：是否强制要求 HTTPS 安全上下文（Secure Context）、用户显式授权或用户激活（User Activation）？
+5. **策略限制**：受同源策略（SOP）、CORS、CSP 或 Permissions Policy 的哪些约束？
+6. **资源生命周期**：使用完毕后是否需要手动关闭、释放或销毁（如 `revokeObjectURL`、关闭流或硬件连接）以防内存泄漏？
+7. **兼容性与降级**：目标浏览器与服务端运行时的支持度如何？不支持时的优雅降级方案是什么？
+
+## 参考资料
+
+- [Web API 接口参考 - MDN](https://mozilla.org)
+- [JavaScript 技术概览 - MDN](https://mozilla.org)
+- [Web IDL Standard - WHATWG](https://whatwg.org)
+- [HTML Living Standard - WHATWG](https://whatwg.org)
+- [WinterTC (Ecma TC55) 规范主页](https://wintertc.org)
