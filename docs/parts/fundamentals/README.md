@@ -43,6 +43,9 @@ Promise、JSON、`Atomics` 等能力来自 ECMAScript，但会与 Web API 大量
 ## 已有专题
 
 - [事件](/parts/fundamentals/event)
-- [二进制与流](/parts/fundamentals/binary)
+- [字节与内存](/parts/fundamentals/memory)
+- [Blob 与文件](/parts/fundamentals/blob-file)
+- [文本与编码](/parts/fundamentals/encoding)
+- [Streams](/parts/fundamentals/streams)
 - [后台与并发](/parts/workers/)
 - [性能与观察](/parts/performance/)

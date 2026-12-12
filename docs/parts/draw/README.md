@@ -38,5 +38,5 @@ Three.js、PixiJS 等是构建在浏览器图形 API 之上的库，不属于 We
 - [Three.js](/parts/draw/threejs)
 - [WebGPU](/parts/draw/webGPU)
 - [WebXR](/parts/draw/xr)
-- [二进制与流](/parts/fundamentals/binary)
+- [字节与内存](/parts/fundamentals/memory)
 - [并发、后台与推送](/parts/workers/)

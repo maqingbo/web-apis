@@ -107,7 +107,10 @@ export default defineConfig({
             items: [
               { text: '概览', link: '/parts/fundamentals/' },
               { text: '事件模型', link: '/parts/fundamentals/event' },
-              { text: '二进制与流', link: '/parts/fundamentals/binary' },
+              { text: '字节与内存', link: '/parts/fundamentals/memory' },
+              { text: 'Blob 与文件', link: '/parts/fundamentals/blob-file' },
+              { text: '文本与编码', link: '/parts/fundamentals/encoding' },
+              { text: 'Streams', link: '/parts/fundamentals/streams' },
               { text: 'WebAssembly', link: '/parts/fundamentals/webassembly' }
             ]
           }
