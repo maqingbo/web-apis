@@ -62,7 +62,7 @@
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
 | 全局环境与宿主对象 | `Window`、`WorkerGlobalScope`、`globalThis`、`Navigator` | [基础与数据模型](/parts/fundamentals/) | WHATWG / 厂商 | 浏览器 |
-| 事件模型 | `EventTarget`、`Event`、`CustomEvent` | [事件](/parts/fundamentals/event) | WHATWG | 全端 |
+| 事件模型 | `EventTarget`、`Event`、`CustomEvent` | [事件模型](/parts/fundamentals/event) | WHATWG | 全端 |
 | 取消操作 | `AbortController`、`AbortSignal` | 专题待补 | WHATWG | 全端 |
 | 定时器与任务队列 | `setTimeout()`、`setInterval()`、`queueMicrotask()` | 专题待补 | WHATWG | 全端 |
 | 渲染时机与调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Task Scheduling | [性能与观察](/parts/performance/) | W3C / WICG | 浏览器 |
@@ -79,19 +79,19 @@
 | 文件选择与本地读写 | `<input type="file">`、HTML Drag and Drop、File System Access API | 专题待补 | WICG / WHATWG | 浏览器 |
 | 数据压缩 | `CompressionStream`、`DecompressionStream` | 专题待补 | WHATWG | 全端 |
 | 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | Ecma / WHATWG | 混合 |
-| 原生代码互操作 | WebAssembly、`WebAssembly.instantiate()`、WasmGC | 专题待补 | W3C | 全端 |
+| WebAssembly | WebAssembly、`WebAssembly.instantiate()`、WasmGC | 专题待补 | W3C | 全端 |
 | 图像数据 | `ImageData`、`ImageBitmap`、`createImageBitmap()` | [图形与渲染](/parts/draw/) | WHATWG / W3C | 混合 |
 
 ### 2. 文档与界面
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| DOM 树与节点 | `Document`、`Node`、`Element`、`DocumentFragment` | [DOM Standard](/parts/document/DOM)、[DOM 基础笔记](/parts/document/domNotes) | WHATWG | 浏览器 |
-| 查询与遍历 | `querySelector()`、`NodeIterator`、`TreeWalker`、`Range`、`Selection` | [DOM Standard](/parts/document/DOM) | WHATWG | 浏览器 |
+| DOM 树与节点 | `Document`、`Node`、`Element`、`DocumentFragment` | [DOM](/parts/document/DOM)、[DOM 基础笔记](/parts/document/domNotes) | WHATWG | 浏览器 |
+| 查询与遍历 | `querySelector()`、`NodeIterator`、`TreeWalker`、`Range`、`Selection` | [DOM](/parts/document/DOM) | WHATWG | 浏览器 |
 | HTML 元素与语义 | `HTMLElement`、各元素专用接口、`HTMLDialogElement` | [HTML](/parts/document/html)、[HTML DOM](/parts/document/htmlDOM) | WHATWG | 浏览器 |
 | 表单与原生校验 | `HTMLFormElement`、`HTMLInputElement`、Constraint Validation、`ValidityState` | [HTML DOM](/parts/document/htmlDOM) | WHATWG | 浏览器 |
 | 文档解析与序列化 | `DOMParser`、`XMLSerializer` | 专题待补 | WHATWG / W3C | 浏览器 |
-| 指针与键盘输入 | UI Events、Pointer Events、Keyboard Events、Input Events | [事件](/parts/fundamentals/event) | W3C | 浏览器 |
+| 指针与键盘输入 | UI Events、Pointer Events、Keyboard Events、Input Events | [事件模型](/parts/fundamentals/event) | W3C | 浏览器 |
 | 拖放 | HTML Drag and Drop、`DataTransfer` | 专题待补 | WHATWG | 浏览器 |
 | 剪贴板 | Clipboard API、Clipboard Events | [设备与传感器](/parts/device/) | WICG | 浏览器 |
 | 样式接口 | CSSOM、`CSSStyleSheet`、`CSSRule`、`getComputedStyle()`、`matchMedia()` | 专题待补 | W3C | 浏览器 |
@@ -184,7 +184,7 @@
 | 跨页面协调 | `BroadcastChannel`、Web Locks：`navigator.locks` | 专题待补 | WHATWG / W3C | 浏览器 |
 | 上下文管理 | Clients API、`WindowClient.focus()`、通知点击与跳转 | 专题待补 | W3C | 浏览器 |
 | 后台能力 | Push API、Notifications API、Background Sync API | 专题待补 | W3C | 浏览器 |
-| 应用化与安装 | Web App Manifest、`beforeinstallprompt`、`prompt()`、`file_handlers`、`protocol_handlers`、Window Controls Overlay | 专题待补 | W3C / 厂商 | 浏览器 |
+| PWA 与应用化 | Web App Manifest、`beforeinstallprompt`、`prompt()`、`file_handlers`、`protocol_handlers`、Window Controls Overlay | 专题待补 | W3C / 厂商 | 浏览器 |
 | 周期性后台任务 | Periodic Background Sync API | 专题待补 | W3C | 浏览器 |
 | 离线缓存 | Cache API | [数据存储与缓存](/parts/storage/) | W3C | 浏览器 |
 | 消息通信 | `postMessage()`、`MessageChannel` | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |

@@ -106,7 +106,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/fundamentals/' },
-              { text: '事件', link: '/parts/fundamentals/event' },
+              { text: '事件模型', link: '/parts/fundamentals/event' },
               { text: '二进制与流', link: '/parts/fundamentals/binary' },
               { text: 'WebAssembly', link: '/parts/fundamentals/webassembly' }
             ]
@@ -126,7 +126,7 @@ export default defineConfig({
               { text: 'DOM 基础笔记', link: '/parts/document/domNotes' },
               { text: 'HTML', link: '/parts/document/html' },
               { text: 'HTML DOM', link: '/parts/document/htmlDOM' },
-              { text: 'Web Animations 与 View Transitions', link: '/parts/document/animation' }
+              { text: '动画', link: '/parts/document/animation' }
             ]
           },
           {
@@ -146,7 +146,7 @@ export default defineConfig({
               { text: '概览', link: '/parts/storage/' },
               { text: 'Web Storage', link: '/parts/storage/webStorage' },
               { text: 'IndexedDB', link: '/parts/storage/indexDB' },
-              { text: 'Cache Storage', link: '/parts/storage/cache' }
+              { text: 'Cache API', link: '/parts/storage/cache' }
             ]
           },
           {
