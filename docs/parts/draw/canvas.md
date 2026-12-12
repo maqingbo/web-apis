@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 # Canvas 2D
 
 Canvas 2D 是基于像素的立即模式绘图 API。JavaScript 向 `CanvasRenderingContext2D` 发出绘制命令，浏览器不会为画布中的图形保留独立 DOM 节点，因此交互状态、命中测试和重绘策略需要由应用维护。

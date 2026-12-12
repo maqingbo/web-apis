@@ -1,7 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+/**
+ * 通用标签组件：按 type 上色并给默认文案，可用 text 或默认插槽覆盖。
+ * 全站任意 .md 直接用 <Tag type="w3c" />；页面标题的档位徽标由主题按
+ * frontmatter.tier 自动渲染（见 theme/index.ts）。
+ */
 export type TagType =
+  // 深度档位（本站自定义的浏览分档，非质量/完成度分级）
+  | 't0'
+  | 't1'
+  | 't2'
+  // 标准制定组织与来源
   | 'whatwg'
   | 'w3c'
   | 'ecma'
@@ -9,14 +19,16 @@ export type TagType =
   | 'ietf'
   | 'wicg'
   | 'vendor'
+  | 'standard'
+  | 'non-standard'
+  // 跨端兼容属性
   | 'universal'
   | 'hybrid'
   | 'pc-only'
   | 'server-only'
+  // 运行宿主环境
   | 'env-pc'
   | 'env-server'
-  | 'standard'
-  | 'non-standard'
 
 const props = withDefaults(
   defineProps<{
@@ -24,12 +36,15 @@ const props = withDefaults(
     text?: string
   }>(),
   {
-    type: 'universal',
+    type: 't1',
     text: ''
   }
 )
 
 const defaultLabelMap: Record<TagType, string> = {
+  t0: 'T0 · 分组总览',
+  t1: 'T1 · 能力地图',
+  t2: 'T2 · 深度专题',
   whatwg: 'WHATWG',
   w3c: 'W3C',
   ecma: 'Ecma International',
@@ -37,22 +52,21 @@ const defaultLabelMap: Record<TagType, string> = {
   ietf: 'IETF',
   wicg: 'WICG 孵化器',
   vendor: '厂商扩展',
+  standard: '正式标准',
+  'non-standard': '含实验/扩展',
   universal: '全端通用',
   hybrid: '通用 + 端侧专属',
   'pc-only': '仅 PC 浏览器',
   'server-only': '仅服务端专属',
   'env-pc': 'PC 浏览器端',
-  'env-server': '服务端运行时',
-  standard: '正式标准',
-  'non-standard': '含实验/扩展'
+  'env-server': '服务端运行时'
 }
 
 const displayLabel = computed(() => props.text || defaultLabelMap[props.type] || '')
 </script>
 
 <template>
-  <span class="api-tag"
-        :class="`tag-${type}`">
+  <span class="api-tag" :class="`tag-${type}`">
     <slot>{{ displayLabel }}</slot>
   </span>
 </template>
@@ -69,6 +83,25 @@ const displayLabel = computed(() => props.text || defaultLabelMap[props.type] ||
   border-radius: 6px;
   white-space: nowrap;
   vertical-align: middle;
+}
+
+/* 0. 深度档位配色（冷→暖，浅→深） */
+.tag-t0 {
+  color: #475569;
+  background: rgba(100, 116, 139, 0.14);
+  border: 1px solid rgba(100, 116, 139, 0.32);
+}
+
+.tag-t1 {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.tag-t2 {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.32);
 }
 
 /* 1. 标准制定组织与来源配色 */
@@ -163,6 +196,18 @@ const displayLabel = computed(() => props.text || defaultLabelMap[props.type] ||
 
 <!-- 全局暗黑模式适配 -->
 <style>
+.dark .tag-t0 {
+  color: #cbd5e1;
+}
+
+.dark .tag-t1 {
+  color: #38bdf8;
+}
+
+.dark .tag-t2 {
+  color: #a78bfa;
+}
+
 .dark .tag-whatwg {
   color: #4ade80;
 }

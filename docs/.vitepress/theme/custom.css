@@ -18,3 +18,8 @@
 .medium-zoom-image--opened {
   z-index: 2001 !important;
 }
+
+/* 页面档位徽标行：位于文档标题上方（doc-before 插槽） */
+.tier-badge-row {
+  margin-bottom: 4px;
+}
