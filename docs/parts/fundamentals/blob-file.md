@@ -18,14 +18,14 @@ HTML5 的 **File API**（约 2010）补上了 `Blob`/`File`/`FileReader`，`crea
 - **读写本地文件**：支持的浏览器里用 File System Access 选目录、写回文件。
 ## 主要接口
 
-| 领域 | 接口与方法 |
-| --- | --- |
-| 不可变二进制 | `Blob`、`Blob.slice()`、`Blob.stream()`、`Blob.text()` / `arrayBuffer()` |
-| 文件 | `File`、`FileList`、`<input type="file">` |
-| 读取 | `FileReader`、拖放 `DataTransfer.files` |
-| 对象引用 | `URL.createObjectURL()`、`URL.revokeObjectURL()` |
-| 本地读写 | File System Access：`showOpenFilePicker()`、`showSaveFilePicker()`、`FileSystemFileHandle` |
-| 压缩 | `CompressionStream`、`DecompressionStream` |
+| 领域 | 接口与方法 | 用来干什么 |
+| --- | --- | --- |
+| 不可变二进制 | `Blob`、`Blob.slice()`、`Blob.stream()`、`Blob.text()` / `arrayBuffer()` | 带 MIME 的不可变二进制块；可读成文本 / 字节，或切成流 |
+| 文件 | `File`、`FileList`、`<input type="file">` | Blob 的子类，多带文件名和修改时间；input 让用户选文件 |
+| 读取 | `FileReader`、拖放 `DataTransfer.files` | 把文件读成文本 / dataURL（新代码优先 `Blob.text()` / `arrayBuffer()`） |
+| 对象引用 | `URL.createObjectURL()`、`URL.revokeObjectURL()` | 给 Blob 发一个临时 URL 喂给 `<img>` / `<a>`；用完必须 revoke |
+| 本地读写 | File System Access：`showOpenFilePicker()`、`showSaveFilePicker()`、`FileSystemFileHandle` | 选择、读取、写回本地文件 / 目录（需用户手势 + 安全上下文） |
+| 压缩 | `CompressionStream`、`DecompressionStream` | 对流式数据做 gzip / deflate 压缩、解压 |
 
 > 完整接口与用法见 [MDN Blob](https://developer.mozilla.org/zh-CN/docs/Web/API/Blob)。
 

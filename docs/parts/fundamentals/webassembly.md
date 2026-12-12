@@ -19,11 +19,11 @@ tier: T1
 - **跨端复用**：同一份字节码在浏览器和服务端运行时里跑同一算法。
 ## 主要接口
 
-| 领域 | 接口与方法 |
-| --- | --- |
-| 编译与实例化 | `WebAssembly.compile()`、`instantiate()`、`instantiateStreaming()`、`Module`、`Instance` |
-| 内存与表 | `WebAssembly.Memory`、`Table`、`Global` |
-| JS 互操作 | 导出/导入函数、与 TypedArray 共享线性内存 |
+| 领域 | 接口与方法 | 用来干什么 |
+| --- | --- | --- |
+| 编译与实例化 | `WebAssembly.compile()`、`instantiate()`、`instantiateStreaming()`、`Module`、`Instance` | 把 `.wasm` 字节码编译成模块、实例化成可调用的导出函数 |
+| 内存与表 | `WebAssembly.Memory`、`Table`、`Global` | Wasm 与 JS 之间共享的线性内存与函数引用表 |
+| JS 互操作 | 导出/导入函数、与 TypedArray 共享线性内存 | 两边互传数据与控制：导入 JS 能力、导出 Wasm 函数给 JS 调 |
 
 > 完整接口与用法见 [MDN WebAssembly](https://developer.mozilla.org/zh-CN/docs/WebAssembly)。
 

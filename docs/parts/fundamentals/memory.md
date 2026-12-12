@@ -6,7 +6,27 @@ tier: T1
 
 Web 最早只会搬文字：页面、表单、JSON，全是字符串。可一旦要处理真正的二进制——往 GPU 传顶点、收一段网络流、读一个上传的文件、跟 WebAssembly 交换内存——字符串和普通数组就顶不住了。字符串是 UTF-16，硬拿来存字节既占地方、又会在编码转换时悄悄改坏数据；普通 `Array` 装的是装箱后的浮点数，既没有固定的内存布局，也没法把一大块原始数据“零拷贝”交给底层接口。于是需要一层专门管**原始字节**的能力。
 
-`ArrayBuffer` 和它上面的视图就是为这个空档出现的。它最初是随 **WebGL** 一起被设计出来的（约 2011 年），目的很具体——让 JS 能高效地给 GPU 喂定长的数值数组；随后被 WHATWG / ECMAScript 吸收进语言标准，成为今天所有二进制处理的底座。它的核心思路是把“数据本身”和“怎么解释数据”拆开：`ArrayBuffer` 是一段固定长度的原始字节，本身不能读写；TypedArray（按 int8、float32… 类型）和 `DataView`（按偏移和字节序）是盖在它上面的**视图**，决定你怎么看这段字节。再往后，Fetch / XHR 的二进制响应、`Blob`/`File`、WebAssembly 的线性内存、乃至 `SharedArrayBuffer` 的多线程共享，全都长在这套模型上。
+`ArrayBuffer` 和它上面的视图就是为这个空档出现的。它最初是随 **WebGL** 一起被设计出来的（约 2011 年），目的很具体——让 JS 能高效地给 GPU 喂定长的数值数组；随后被 WHATWG / ECMAScript 吸收进语言标准，成为今天所有二进制处理的底座。它的核心思路是把“数据本身”和“怎么解释数据”拆开：`ArrayBuffer` 是一段固定长度的原始字节，本身不能读写；TypedArray（按 int8、float32… 类型）和 `DataView`（按偏移和字节序）是盖在它上面的**视图**，决定你怎么看这段字节。再往后，Fetch / XHR 的二进制响应、`Blob`/`File`、WebAssembly 的线性内存、乃至 `SharedArrayBuffer` 的多线程共享，都复用的 Buffer + 视图，而不是各造一套二进制表示。
+
+```
+# 这个分类可以帮助你了解 ArrayBuffer 在 JS 数据类型中的位置
+
+JavaScript 数据类型
+│
+├─ 原始类型 primitive（7 个，不可变、按值比较）
+└─ 对象类型 object（引用、可挂属性）
+   ├─ 普通对象   Object
+   ├─ 函数       Function           （函数也是对象：typeof fn === 'function'）
+   ├─ 数组       Array              （也是对象：typeof [1] === 'object'）
+   ├─ 集合       Map / Set
+   ├─ 二进制与结构化
+   │  ├─ ArrayBuffer / SharedArrayBuffer （拥有字节的容器，二选一，并列关系，非父子关系）
+   │  ├─ DataView / TypedArray 家族      （解释字节的视图，不拥有数据）
+   ├─ 日期与正则
+   ├─ 异步
+   ├─ 错误
+   └─ 元编程
+```
 
 **今天你通常会在这些地方碰到它：**
 
@@ -21,12 +41,12 @@ Web 最早只会搬文字：页面、表单、JSON，全是字符串。可一旦
 
 ## 主要接口
 
-| 领域 | 接口与方法 |
-| --- | --- |
-| 原始字节 | `ArrayBuffer`、Resizable ArrayBuffer、`ArrayBuffer.prototype.slice()` |
-| 视图 | TypedArray 家族（`Uint8Array`、`Float32Array` 等）、`DataView` |
-| 复制与转移 | `structuredClone()`、transferable objects、`postMessage(…, [transfer])` |
-| 共享内存（机制） | `SharedArrayBuffer`、`Atomics` |
+| 领域 | 接口与方法 | 用来干什么 |
+| --- | --- | --- |
+| 原始字节（拥有数据） | `ArrayBuffer`、Resizable ArrayBuffer、`ArrayBuffer.prototype.slice()` | 装原始字节的一块内存容器，本身不能直接读写，得靠视图 |
+| 视图（不拥有数据） | TypedArray 家族（`Uint8Array`、`Float32Array` 等）、`DataView` | 盖在 buffer 上解释字节：TypedArray 按类型看，`DataView` 按偏移 / 字节序逐字节读写 |
+| 复制与转移 | `structuredClone()`、transferable objects、`postMessage(…, [transfer])` | 深拷贝复杂对象；或把 buffer 所有权零拷贝转给另一线程（转走后原引用变 detached） |
+| 共享内存（机制） | `SharedArrayBuffer`、`Atomics` | `SharedArrayBuffer` 是另一种可跨线程共享的容器，`Atomics` 在其上做原子读写与同步（需跨源隔离） |
 
 > 完整接口与用法见 [MDN ArrayBuffer](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)。
 

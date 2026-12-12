@@ -17,11 +17,11 @@ WHATWG 的 **Encoding Standard**（约 2012）带来 `TextEncoder` / `TextDecode
 - **Base64 往返**：用 `atob`/`btoa`（注意只搬运单字节，中文要先经 `TextEncoder`）。
 ## 主要接口
 
-| 领域 | 接口与方法 |
-| --- | --- |
-| UTF-8 | `TextEncoder.encode()` / `encodeInto()`、`TextDecoder.decode()` |
-| 流式 | `TextEncoderStream`、`TextDecoderStream` |
-| Base64 | `atob()`、`btoa()` |
+| 领域 | 接口与方法 | 用来干什么 |
+| --- | --- | --- |
+| UTF-8 | `TextEncoder.encode()` / `encodeInto()`、`TextDecoder.decode()` | 字符串 ↔ UTF-8 字节互转 |
+| 流式 | `TextEncoderStream`、`TextDecoderStream` | 把编解码接进 Streams 管道，安全处理分块文本 |
+| Base64 | `atob()`、`btoa()` | 单字节（Latin1）字符串 ↔ Base64；搬二进制要先经 `TextEncoder` |
 
 > 完整用法见 [MDN TextEncoder](https://developer.mozilla.org/zh-CN/docs/Web/API/TextEncoder)。
 
