@@ -53,9 +53,11 @@
 
 ## 分领域索引
 
-以下 14 节与侧边栏的四层分组顺序一致：基础与环境 → 核心能力 → 约束与观测 → 平台扩展。「专题待补」表示该接口已在分类地图中列出，但还没有独立文章。
+以下 13 节与[总览](/parts/map/)的 13 分类、侧边栏四大块分组完全一致：基础与数据模型 → 文档与界面 / 网络 / 存储 / 图形 / 音视频 / 并发 / 设备 / AI → 密码 / 安全 / 性能 → 服务端。「专题待补」表示该接口已在分类地图中列出，但还没有独立文章。
 
 ### 1. 基础与数据模型
+
+涵盖执行环境、事件、取消与调度、URL，以及字节与内存表示（原始内存 / 视图 / 文本编码 / Blob / 文件 / 压缩 / 共享内存）、流式与克隆、WebAssembly 互操作。
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -65,31 +67,22 @@
 | 定时器与任务队列 | `setTimeout()`、`setInterval()`、`queueMicrotask()` | 专题待补 | WHATWG | 全端 |
 | 渲染时机与调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Task Scheduling | [性能与观察](/parts/performance/) | W3C / WICG | 浏览器 |
 | URL 与查询串 | `URL`、`URLSearchParams` | 专题待补 | WHATWG | 全端 |
-| 流式数据与背压 | `ReadableStream`、`WritableStream`、`TransformStream` | 专题待补 | WHATWG | 全端 |
+| 流式数据与背压 | `ReadableStream`、`WritableStream`、`TransformStream`、Streams API | 专题待补 | WHATWG | 全端 |
 | 消息通信 | `postMessage()`、`MessageChannel` / `MessagePort`、`BroadcastChannel` | 专题待补 | WHATWG | 混合 |
 | 对象序列化与复制 | `structuredClone()`、结构化克隆算法、transferable objects | 专题待补 | WHATWG | 全端 |
 | 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | 专题待补 | WHATWG | 全端 |
-| 原生代码互操作 | WebAssembly、`WebAssembly.instantiate()`、WasmGC | 专题待补 | W3C | 全端 |
-| 文本编码 | `TextEncoder` / `TextDecoder`、`atob()` / `btoa()` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
-| 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | Ecma / WHATWG | 混合 |
-
-### 2. 二进制与流
-
-| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
-| --- | --- | --- | --- | --- |
 | 原始内存 | `ArrayBuffer`、Resizable ArrayBuffer、`DataView` | [二进制与流](/parts/fundamentals/binary) | Ecma | 全端 |
 | 数值视图 | TypedArray 家族（`Uint8Array`、`Float32Array` 等） | [二进制与流](/parts/fundamentals/binary) | Ecma | 全端 |
-| 文本编码 | `TextEncoder`、`TextDecoder`、`TextEncoderStream`、`TextDecoderStream` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
+| 文本编码 | `TextEncoder`、`TextDecoder` 及流式变体、`atob()` / `btoa()` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
 | Blob 与对象 URL | `Blob`、`URL.createObjectURL()`、`Blob.stream()` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
 | 文件对象 | `File`、`FileList`、`FileReader` | [二进制与流](/parts/fundamentals/binary) | W3C | 浏览器 |
 | 文件选择与本地读写 | `<input type="file">`、HTML Drag and Drop、File System Access API | 专题待补 | WICG / WHATWG | 浏览器 |
 | 数据压缩 | `CompressionStream`、`DecompressionStream` | 专题待补 | WHATWG | 全端 |
-| 共享内存 | `SharedArrayBuffer`、`Atomics` | 专题待补 | Ecma / WHATWG | 混合 |
-| 流式处理 | Streams API | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
+| 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | Ecma / WHATWG | 混合 |
+| 原生代码互操作 | WebAssembly、`WebAssembly.instantiate()`、WasmGC | 专题待补 | W3C | 全端 |
 | 图像数据 | `ImageData`、`ImageBitmap`、`createImageBitmap()` | [图形与渲染](/parts/draw/) | WHATWG / W3C | 混合 |
-| 数据复制与转移 | `structuredClone()`、transferable objects | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
 
-### 3. 文档与界面
+### 2. 文档与界面
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -110,7 +103,7 @@
 | 变更观察 | `MutationObserver` | [性能与观察](/parts/performance/) | WHATWG | 浏览器 |
 | 尺寸与可见性 | `ResizeObserver`、`IntersectionObserver`、Page Visibility | [性能与观察](/parts/performance/) | WHATWG / W3C | 浏览器 |
 
-### 4. 网络与数据传输
+### 3. 网络与数据传输
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -126,7 +119,7 @@
 | 流式传输 | `ReadableStream` 消费响应 | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
 | 网络代理 | Service Worker、`FetchEvent` | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
 
-### 5. 数据存储与缓存
+### 4. 数据存储与缓存
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -138,7 +131,7 @@
 | 站点私有文件系统 | Origin Private File System、`navigator.storage.getDirectory()` | 专题待补 | W3C | 浏览器 |
 | 第三方存储访问 | Storage Access API | [安全模型](/parts/security/) | WICG | 浏览器 |
 
-### 6. 图形与渲染
+### 5. 图形与渲染
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -154,7 +147,9 @@
 | 图像解码 | WebCodecs `ImageDecoder` | [音视频与语音](/parts/av/) | W3C | 浏览器 |
 | 管线钩子 | `PaintWorklet` 的 Worklet 机制 | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
 
-### 7. 音视频与语音
+### 6. 音视频与语音
+
+含媒体播放、采集、录制、Web Audio、WebCodecs，以及实时通信 WebRTC（媒体与连接侧统一在此）。
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -171,20 +166,14 @@
 | 播放模式 | Picture-in-Picture、Remote Playback | 专题待补 | WICG | 浏览器 |
 | 图像捕获 | Image Capture API | 专题待补 | W3C | 浏览器 |
 | 音频管线钩子 | `AudioWorklet` | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
-
-### 8. WebRTC
-
-| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
-| --- | --- | --- | --- | --- |
-| 对等连接 | `RTCPeerConnection` | 专题待补 | W3C | 浏览器 |
+| 对等连接 | WebRTC：`RTCPeerConnection` | 专题待补 | W3C | 浏览器 |
 | 会话描述与候选 | `RTCSessionDescription`、`RTCIceCandidate`、SDP | 专题待补 | W3C / IETF | 浏览器 |
 | 媒体传输控制 | `RTCRtpSender`、`RTCRtpReceiver`、`RTCRtpTransceiver` | 专题待补 | W3C | 浏览器 |
 | 数据通道 | `RTCDataChannel` | 专题待补 | W3C | 浏览器 |
 | 统计与诊断 | `getStats()`、`RTCStats` | 专题待补 | W3C | 浏览器 |
 | 编码帧变换 | WebRTC Encoded Transform、Insertable Streams | 专题待补 | W3C | 浏览器 |
-| 本地媒体 | `MediaDevices`、`MediaStream`、`MediaStreamTrack` | [音视频与语音](/parts/av/) | W3C | 浏览器 |
 
-### 9. 并发、后台与推送
+### 7. 并发、后台与推送
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -202,49 +191,7 @@
 | 数据传递 | 结构化克隆、transferable objects | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
 | 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | Ecma / WHATWG | 混合 |
 
-### 10. 性能与观察
-
-| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
-| --- | --- | --- | --- | --- |
-| 高精度时间 | High Resolution Time、`performance.now()`、`timeOrigin` | [性能与观察](/parts/performance/) | W3C | 全端 |
-| 自定义测量 | User Timing：`performance.mark()`、`measure()` | 专题待补 | W3C | 全端 |
-| 统一时间轴 | Performance Timeline、`PerformanceEntry`、`PerformanceObserver` | 专题待补 | W3C | 浏览器 |
-| 页面导航计时 | Navigation Timing、`PerformanceNavigationTiming` | 专题待补 | W3C | 浏览器 |
-| 资源请求计时 | Resource Timing、`PerformanceResourceTiming`、Server Timing | 专题待补 | W3C | 浏览器 |
-| 绘制体验指标 | Paint Timing、Largest Contentful Paint、Layout Instability | 专题待补 | W3C | 浏览器 |
-| 交互响应指标 | Event Timing（INP）、Long Tasks API、Long Animation Frames API | 专题待补 | W3C | 浏览器 |
-| 元素观察 | `MutationObserver`、`ResizeObserver`、`IntersectionObserver` | 专题待补 | WHATWG / W3C | 浏览器 |
-| 渲染时机与空闲调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Prioritized Task Scheduling | 专题待补 | W3C / WICG | 浏览器 |
-| 页面生命周期 | Page Visibility、`pageshow` / `pagehide`、freeze / resume、BFCache | 专题待补 | WHATWG / W3C | 浏览器 |
-| 内存与资源压力 | `measureUserAgentSpecificMemory()`、Pressure API | 专题待补 | W3C / WICG | 浏览器 |
-| 资源加载调度 | Resource Hints（`preload`、`preconnect`、`modulepreload`、`prefetch`）、Priority Hints（`fetchpriority`、`importance`）、Speculation Rules | 专题待补 | WHATWG / WICG | 浏览器 |
-
-### 11. 安全模型
-
-| 主题 | 关键接口与机制 | 正文 | 来源 | 跨端 |
-| --- | --- | --- | --- | --- |
-| 来源隔离 | 同源策略、CORS、Origin 与 site 判定 | [安全模型](/parts/security/) | WHATWG / IETF | 全端 |
-| 安全上下文 | Secure Contexts、Mixed Content | [安全模型](/parts/security/) | W3C | 全端 |
-| 本地与内网访问 | Local Network Access、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | 专题待补 | WICG | 浏览器 |
-| 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | 专题待补 | W3C | 浏览器 |
-| 嵌入权限 | Permissions Policy | [安全模型](/parts/security/) | W3C | 浏览器 |
-| 用户操作前提 | User Activation、`navigator.userActivation` | 专题待补 | WHATWG | 浏览器 |
-| 内容执行策略 | Content Security Policy、Subresource Integrity | [安全模型](/parts/security/) | W3C | 全端 |
-| DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | 专题待补 | W3C | 浏览器 |
-| 跨源隔离 | COOP、COEP、CORP | [安全模型](/parts/security/) | WHATWG / W3C | 浏览器 |
-| 第三方存储访问 | Storage Access API、Cookie 的 `SameSite` 与分区 | 专题待补 | WICG | 浏览器 |
-| 跨上下文通信 | `postMessage()` 的 origin 校验 | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
-
-### 12. 密码学与身份
-
-| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
-| --- | --- | --- | --- | --- |
-| 密码学 | Web Crypto：`crypto.getRandomValues()`、`SubtleCrypto`、`CryptoKey` | [密码学与身份](/parts/crypto/) | W3C | 全端 |
-| 身份认证 | Credential Management、Web Authentication（WebAuthn） | [密码学与身份](/parts/crypto/) | W3C | 混合 |
-| 联合登录 | Federated Credential Management（FedCM） | 专题待补 | WICG | 浏览器 |
-| 一次性口令 | WebOTP Service | 专题待补 | W3C | 浏览器 |
-
-### 13. 设备与传感器
+### 8. 设备与传感器
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
@@ -263,17 +210,7 @@
 | 凭据与认证器 | Credential Management、Web Authentication | [密码学与身份](/parts/crypto/) | W3C | 混合 |
 | 网络质量 | Network Information API | [网络与数据传输](/parts/getData/) | W3C | 浏览器 |
 
-### 14. 服务端与运行时
-
-| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
-| --- | --- | --- | --- | --- |
-| 环境变量 | `process.env`、`Bun.env`、`Deno.env`、运行时 bindings | 专题待补 | 厂商 | 运行时 |
-| 文件系统 I/O | `node:fs` / `node:fs/promises`、`Bun.file()`、`Deno.readTextFile()` | 专题待补 | 厂商 | 运行时 |
-| 底层网络套接字 | `node:net`、`node:dgram`、`Bun.listen()`、`Deno.connect()`、Workers `connect()` | 专题待补 | 厂商 | 运行时 |
-| 子进程管理 | `node:child_process`、`Bun.spawn()`、`Deno.Command` | 专题待补 | 厂商 | 运行时 |
-| 运行时互操作 | WinterTC 对齐的 Fetch、Streams、URL、TextEncoder / Decoder、Web Crypto、`AbortController` | 专题待补 | Ecma | 全端 |
-
-### 15. 浏览器内建 AI
+### 9. 浏览器内建 AI
 
 这一类接口的命名、所属组织和浏览器支持范围仍在快速变动，这里列出是为了给出方向。使用时请以 MDN、BCD 与各浏览器的发布说明为准。
 
@@ -285,6 +222,59 @@
 | 翻译 | `Translator`、`translate()` | 专题待补 | WICG | 浏览器 |
 | 摘要与文本处理 | `Summarizer`、`Proofreader` 等任务型接口 | 专题待补 | WICG / 厂商 | 浏览器 |
 | 本地格式化 | Known Formatters 类能力 | 专题待补 | 厂商 | 浏览器 |
+
+### 10. 密码学与身份
+
+| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
+| --- | --- | --- | --- | --- |
+| 密码学 | Web Crypto：`crypto.getRandomValues()`、`SubtleCrypto`、`CryptoKey` | [密码学与身份](/parts/crypto/) | W3C | 全端 |
+| 身份认证 | Credential Management、Web Authentication（WebAuthn） | [密码学与身份](/parts/crypto/) | W3C | 混合 |
+| 联合登录 | Federated Credential Management（FedCM） | 专题待补 | WICG | 浏览器 |
+| 一次性口令 | WebOTP Service | 专题待补 | W3C | 浏览器 |
+
+### 11. 安全模型
+
+| 主题 | 关键接口与机制 | 正文 | 来源 | 跨端 |
+| --- | --- | --- | --- | --- |
+| 来源隔离 | 同源策略、CORS、Origin 与 site 判定 | [安全模型](/parts/security/) | WHATWG / IETF | 全端 |
+| 安全上下文 | Secure Contexts、Mixed Content | [安全模型](/parts/security/) | W3C | 全端 |
+| 本地与内网访问 | Local Network Access、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | 专题待补 | WICG | 浏览器 |
+| 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | 专题待补 | W3C | 浏览器 |
+| 嵌入权限 | Permissions Policy | [安全模型](/parts/security/) | W3C | 浏览器 |
+| 用户操作前提 | User Activation、`navigator.userActivation` | 专题待补 | WHATWG | 浏览器 |
+| 内容执行策略 | Content Security Policy、Subresource Integrity | [安全模型](/parts/security/) | W3C | 全端 |
+| DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | 专题待补 | W3C | 浏览器 |
+| 跨源隔离 | COOP、COEP、CORP | [安全模型](/parts/security/) | WHATWG / W3C | 浏览器 |
+| 第三方存储访问 | Storage Access API、Cookie 的 `SameSite` 与分区 | 专题待补 | WICG | 浏览器 |
+| 广告与隐私沙箱 | Privacy Sandbox：Topics、Attribution Reporting、Private State Token、Shared Storage | 专题待补 | W3C / WICG | 浏览器 |
+| 跨上下文通信 | `postMessage()` 的 origin 校验 | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
+
+### 12. 性能与观察
+
+| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
+| --- | --- | --- | --- | --- |
+| 高精度时间 | High Resolution Time、`performance.now()`、`timeOrigin` | [性能与观察](/parts/performance/) | W3C | 全端 |
+| 自定义测量 | User Timing：`performance.mark()`、`measure()` | 专题待补 | W3C | 全端 |
+| 统一时间轴 | Performance Timeline、`PerformanceEntry`、`PerformanceObserver` | 专题待补 | W3C | 浏览器 |
+| 页面导航计时 | Navigation Timing、`PerformanceNavigationTiming` | 专题待补 | W3C | 浏览器 |
+| 资源请求计时 | Resource Timing、`PerformanceResourceTiming`、Server Timing | 专题待补 | W3C | 浏览器 |
+| 绘制体验指标 | Paint Timing、Largest Contentful Paint、Layout Instability | 专题待补 | W3C | 浏览器 |
+| 交互响应指标 | Event Timing（INP）、Long Tasks API、Long Animation Frames API | 专题待补 | W3C | 浏览器 |
+| 元素观察 | `MutationObserver`、`ResizeObserver`、`IntersectionObserver` | 专题待补 | WHATWG / W3C | 浏览器 |
+| 渲染时机与空闲调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Prioritized Task Scheduling | 专题待补 | W3C / WICG | 浏览器 |
+| 页面生命周期 | Page Visibility、`pageshow` / `pagehide`、freeze / resume、BFCache | 专题待补 | WHATWG / W3C | 浏览器 |
+| 内存与资源压力 | `measureUserAgentSpecificMemory()`、Pressure API | 专题待补 | W3C / WICG | 浏览器 |
+| 资源加载调度 | Resource Hints（`preload`、`preconnect`、`modulepreload`、`prefetch`）、Priority Hints（`fetchpriority`、`importance`）、Speculation Rules | 专题待补 | WHATWG / WICG | 浏览器 |
+
+### 13. 服务端与运行时
+
+| 主题 | 关键接口 | 正文 | 来源 | 跨端 |
+| --- | --- | --- | --- | --- |
+| 环境变量 | `process.env`、`Bun.env`、`Deno.env`、运行时 bindings | 专题待补 | 厂商 | 运行时 |
+| 文件系统 I/O | `node:fs` / `node:fs/promises`、`Bun.file()`、`Deno.readTextFile()` | 专题待补 | 厂商 | 运行时 |
+| 底层网络套接字 | `node:net`、`node:dgram`、`Bun.listen()`、`Deno.connect()`、Workers `connect()` | 专题待补 | 厂商 | 运行时 |
+| 子进程管理 | `node:child_process`、`Bun.spawn()`、`Deno.Command` | 专题待补 | 厂商 | 运行时 |
+| 运行时互操作 | WinterTC 对齐的 Fetch、Streams、URL、TextEncoder / Decoder、Web Crypto、`AbortController` | 专题待补 | Ecma | 全端 |
 
 ---
 
