@@ -14,11 +14,9 @@ export default defineConfig({
     'parts/fundamentals/README.md': 'parts/fundamentals/index.md',
     'parts/document/README.md': 'parts/document/index.md',
     'parts/getData/README.md': 'parts/getData/index.md',
-    'parts/binary/README.md': 'parts/binary/index.md',
     'parts/storage/README.md': 'parts/storage/index.md',
     'parts/draw/README.md': 'parts/draw/index.md',
     'parts/av/README.md': 'parts/av/index.md',
-    'parts/rtc/README.md': 'parts/rtc/index.md',
     'parts/workers/README.md': 'parts/workers/index.md',
     'parts/performance/README.md': 'parts/performance/index.md',
     'parts/security/README.md': 'parts/security/index.md',
@@ -109,8 +107,8 @@ export default defineConfig({
             items: [
               { text: '概览', link: '/parts/fundamentals/' },
               { text: '事件', link: '/parts/fundamentals/event' },
-              { text: '二进制与流', link: '/parts/binary/' },
-              { text: 'WebAssembly', link: '/parts/binary/webassembly' }
+              { text: '二进制与流', link: '/parts/fundamentals/binary' },
+              { text: 'WebAssembly', link: '/parts/fundamentals/webassembly' }
             ]
           }
         ]
@@ -174,7 +172,7 @@ export default defineConfig({
               { text: 'Audio', link: '/parts/av/audio' },
               { text: 'Video', link: '/parts/av/video' },
               { text: 'Web Speech', link: '/parts/av/speech' },
-              { text: 'WebRTC', link: '/parts/rtc/webRTC' }
+              { text: 'WebRTC', link: '/parts/av/webrtc' }
             ]
           },
           {

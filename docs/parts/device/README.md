@@ -39,5 +39,5 @@ tier: T0
 ## 相关专题
 
 - [音频与视频](/parts/av/)
-- [实时通信](/parts/rtc/)
+- [实时通信](/parts/av/webrtc)
 - [安全与权限](/parts/security/)

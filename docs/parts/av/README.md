@@ -34,5 +34,5 @@ tier: T0
 - [Audio](/parts/av/audio)
 - [Video](/parts/av/video)
 - [Web Speech](/parts/av/speech)
-- [WebRTC（媒体与轨道侧）](/parts/rtc/webRTC)
+- [WebRTC（媒体与轨道侧）](/parts/av/webrtc)
 - [设备与传感器](/parts/device/)

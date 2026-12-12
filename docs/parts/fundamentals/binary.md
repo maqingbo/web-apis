@@ -33,6 +33,6 @@ tier: T1
 
 ## 已有专题
 
-- [WebAssembly](/parts/binary/webassembly)
+- [WebAssembly](/parts/fundamentals/webassembly)
 - [网络与数据传输](/parts/getData/)
 - [数据存储与缓存](/parts/storage/)

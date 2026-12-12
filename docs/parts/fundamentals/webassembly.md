@@ -4,7 +4,7 @@ tier: T1
 
 # WebAssembly
 
-WebAssembly（Wasm）是一种可移植的**二进制字节码格式**及其 JavaScript 接口（`WebAssembly.Module`、`WebAssembly.Instance`、`Memory`、`Table`）。C/C++/Rust/Go 等语言可编译为 `.wasm`，在浏览器或服务端运行时内以接近原生的速度执行，常用于编解码器、图像/视频处理、游戏与复杂计算。它围绕的是"字节与线性内存"，因此作为[二进制数据与文件](/parts/binary/)下的子项，与 TypedArray 共享同一套内存模型。
+WebAssembly（Wasm）是一种可移植的**二进制字节码格式**及其 JavaScript 接口（`WebAssembly.Module`、`WebAssembly.Instance`、`Memory`、`Table`）。C/C++/Rust/Go 等语言可编译为 `.wasm`，在浏览器或服务端运行时内以接近原生的速度执行，常用于编解码器、图像/视频处理、游戏与复杂计算。它围绕的是"字节与线性内存"，因此作为[二进制数据与文件](/parts/fundamentals/binary)下的子项，与 TypedArray 共享同一套内存模型。
 
 ## 主要接口
 
@@ -24,6 +24,6 @@ WebAssembly（Wasm）是一种可移植的**二进制字节码格式**及其 Jav
 
 ## 相关专题
 
-- [二进制数据与文件](/parts/binary/)
+- [二进制数据与文件](/parts/fundamentals/binary)
 - [平台基础](/parts/fundamentals/)
 - [图形与渲染](/parts/draw/)

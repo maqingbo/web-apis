@@ -40,5 +40,5 @@ WinterTC 是 Ecma International 下推动 Web 运行时互操作的技术委员�
 
 - [平台基础](/parts/fundamentals/)
 - [网络与数据传输](/parts/getData/)
-- [二进制数据与文件](/parts/binary/)
+- [二进制数据与文件](/parts/fundamentals/binary)
 - [安全与权限](/parts/security/)

@@ -29,7 +29,7 @@
 | API / 主题 | 正文 | 也会在这些概览中出现 | 放在这里的原因 |
 | --- | --- | --- | --- |
 | `postMessage`、`MessageChannel` / `MessagePort`、`BroadcastChannel` | [基础与数据模型](/parts/fundamentals/) | 并发、后台与推送、安全模型 | 所有宿主上下文通用的通信原语，不限于 Worker |
-| `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/binary/) | 基础与数据模型、并发、后台与推送、安全模型 | 本质是一种内存表示；并发与安全侧只讲使用前提 |
+| `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | 基础与数据模型、并发、后台与推送、安全模型 | 本质是一种内存表示；并发与安全侧只讲使用前提 |
 | Streams（`ReadableStream` / `WritableStream` / `TransformStream`） | [基础与数据模型](/parts/fundamentals/) | 二进制与流、网络与数据传输、数据存储与缓存 | 与事件、Promise 并列的第三种异步模型，属于基础设施 |
 | `structuredClone()`、transferable objects | [基础与数据模型](/parts/fundamentals/) | 二进制与流、并发、后台与推送 | 克隆算法定义在 HTML 规范，是消息与持久化的共同底座 |
 | `MediaDevices`、`getUserMedia()`、`getDisplayMedia()` | [音视频与语音](/parts/av/) | 设备与传感器、WebRTC | 轨道模型与媒体处理同属一套体系，另两处只讲入口 |
@@ -40,7 +40,7 @@
 | 定时器与任务队列（`setTimeout` / `setInterval` / `queueMicrotask`） | [基础与数据模型](/parts/fundamentals/) | 性能与观察 | 与事件循环的对应关系属于基础认知 |
 | 渲染时机与优先级调度（`requestAnimationFrame` / `requestIdleCallback`） | [性能与观察](/parts/performance/) | 基础与数据模型 | 目的是控制卡顿与主线程占用 |
 | Page Visibility、freeze / resume、BFCache | [性能与观察](/parts/performance/) | 文档与界面 | 页面生命周期与往返缓存属于状态恢复主题 |
-| `TextEncoder` / `TextDecoder` 及流式变体 | [二进制与流](/parts/binary/) | 基础与数据模型 | 属于「字符串 ↔ 字节」这一层 |
+| `TextEncoder` / `TextDecoder` 及流式变体 | [二进制与流](/parts/fundamentals/binary) | 基础与数据模型 | 属于「字符串 ↔ 字节」这一层 |
 | `URL`、`URLSearchParams` | [基础与数据模型](/parts/fundamentals/) | 网络与数据传输 | 解析与构造是通用底座，网络侧只用于构造请求体 |
 | `ImageData` / `ImageBitmap` / `createImageBitmap()` | [图形与渲染](/parts/draw/) | 二进制与流 | 像素数据与解码流程服务于绘制 |
 | Cookie、`document.cookie`、Cookie Store API | [数据存储与缓存](/parts/storage/) | 安全模型 | 存储属性是本体，安全侧只讲策略与限制 |
@@ -70,18 +70,18 @@
 | 对象序列化与复制 | `structuredClone()`、结构化克隆算法、transferable objects | 专题待补 | WHATWG | 全端 |
 | 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | 专题待补 | WHATWG | 全端 |
 | 原生代码互操作 | WebAssembly、`WebAssembly.instantiate()`、WasmGC | 专题待补 | W3C | 全端 |
-| 文本编码 | `TextEncoder` / `TextDecoder`、`atob()` / `btoa()` | [二进制与流](/parts/binary/) | WHATWG | 全端 |
-| 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/binary/) | Ecma / WHATWG | 混合 |
+| 文本编码 | `TextEncoder` / `TextDecoder`、`atob()` / `btoa()` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
+| 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | Ecma / WHATWG | 混合 |
 
 ### 2. 二进制与流
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 原始内存 | `ArrayBuffer`、Resizable ArrayBuffer、`DataView` | [二进制与流](/parts/binary/) | Ecma | 全端 |
-| 数值视图 | TypedArray 家族（`Uint8Array`、`Float32Array` 等） | [二进制与流](/parts/binary/) | Ecma | 全端 |
-| 文本编码 | `TextEncoder`、`TextDecoder`、`TextEncoderStream`、`TextDecoderStream` | [二进制与流](/parts/binary/) | WHATWG | 全端 |
-| Blob 与对象 URL | `Blob`、`URL.createObjectURL()`、`Blob.stream()` | [二进制与流](/parts/binary/) | WHATWG | 全端 |
-| 文件对象 | `File`、`FileList`、`FileReader` | [二进制与流](/parts/binary/) | W3C | 浏览器 |
+| 原始内存 | `ArrayBuffer`、Resizable ArrayBuffer、`DataView` | [二进制与流](/parts/fundamentals/binary) | Ecma | 全端 |
+| 数值视图 | TypedArray 家族（`Uint8Array`、`Float32Array` 等） | [二进制与流](/parts/fundamentals/binary) | Ecma | 全端 |
+| 文本编码 | `TextEncoder`、`TextDecoder`、`TextEncoderStream`、`TextDecoderStream` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
+| Blob 与对象 URL | `Blob`、`URL.createObjectURL()`、`Blob.stream()` | [二进制与流](/parts/fundamentals/binary) | WHATWG | 全端 |
+| 文件对象 | `File`、`FileList`、`FileReader` | [二进制与流](/parts/fundamentals/binary) | W3C | 浏览器 |
 | 文件选择与本地读写 | `<input type="file">`、HTML Drag and Drop、File System Access API | 专题待补 | WICG / WHATWG | 浏览器 |
 | 数据压缩 | `CompressionStream`、`DecompressionStream` | 专题待补 | WHATWG | 全端 |
 | 共享内存 | `SharedArrayBuffer`、`Atomics` | 专题待补 | Ecma / WHATWG | 混合 |
@@ -200,7 +200,7 @@
 | 离线缓存 | Cache API | [数据存储与缓存](/parts/storage/) | W3C | 浏览器 |
 | 消息通信 | `postMessage()`、`MessageChannel` | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
 | 数据传递 | 结构化克隆、transferable objects | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
-| 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/binary/) | Ecma / WHATWG | 混合 |
+| 共享内存 | `SharedArrayBuffer`、`Atomics` | [二进制与流](/parts/fundamentals/binary) | Ecma / WHATWG | 混合 |
 
 ### 10. 性能与观察
 
