@@ -1,3 +1,7 @@
+---
+tier: T0
+---
+
 # 文档与界面
 
 浏览器解析 HTML 后会创建 DOM。JavaScript 通过 DOM、HTML、CSSOM 和各类界面 API 读取文档结构、修改内容、响应输入，并与浏览器的布局和渲染过程交互。

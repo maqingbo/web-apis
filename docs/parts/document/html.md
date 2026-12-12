@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 截止至 2022-3-22，[HTML 规范](https://html.spec.whatwg.org/) 大致结构：
 
 1. 概述

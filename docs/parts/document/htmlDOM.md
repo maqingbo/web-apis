@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 DOM 模型不能完全满足 HTML 文档的需求，所以 HTML DOM 在 DOM 的基础上进行了拓展。
 
 HTML DOM 这个名称只在 MDN 上出现了，它属于 [HTML API](https://html.spec.whatwg.org/) 的一部分，关于 DOM 的那一部分。广义上的 HTML API 还包括 BOM、setTimeOut、alert 等，涉及的内容确实较多，把它们进行拆分是一个很好的方法，下面的简述中我们也会沿用这个名称。

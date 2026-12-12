@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 # 消息与推送
 
 消息与推送让页面在后台或与用户分离时仍能接收事件并提醒用户：**Notifications** 负责向用户展示系统通知，**Push** 由推送服务在页面未打开时唤醒 Service Worker，**Background Sync** 与 **Periodic Background Sync** 负责在合适时机重试或周期性执行任务。这一族的能力主体是 Service Worker，正文之家设在本分类。

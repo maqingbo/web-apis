@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 # OffscreenCanvas
 
 OffscreenCanvas 把画布与 DOM 解耦，可以在主线程或 Worker 中使用 Canvas 2D、WebGL 等绘图上下文。它适合把计算和渲染工作移出页面主线程，但并不会自动解决数据组织、同步和性能问题。

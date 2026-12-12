@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 # Web Animations 与 View Transitions
 
 元素级动效由两套原生能力承载：**Web Animations API** 用 JavaScript 直接创建和编排关键帧动画（`element.animate()`、`Animation`、`KeyframeEffect`），**View Transitions API** 在两组 DOM 状态之间生成平滑的页面过渡（`document.startViewTransition()`）。它们作用在文档与元素上，因此归入[文档与界面](/parts/document/)，而非图形渲染管线。

@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 # Web Speech
 
 Web Speech 在浏览器内完成语音的两端：**语音合成（TTS）** 由 `SpeechSynthesisUtterance`、`speechSynthesis` 驱动，**语音识别（STT）** 由 `SpeechRecognition` / `SpeechRecognitionEvent` 提供。它与[音频与视频](/parts/av/)的采集、编解码链路相邻，语音作为媒体的一种，正文之家设在本分类。

@@ -1,3 +1,7 @@
+---
+tier: T1
+---
+
 # WebXR
 
 WebXR Device API 让网页访问沉浸式设备（头显、AR 眼镜）的空间追踪、控制器输入与逐眼渲染能力，把 WebGL / WebGPU 场景投射到 VR / AR 环境中。它以渲染管线为核心，因此正文之家设在**图形与渲染**，与 WebGL / WebGPU 配套讲解；设备枚举与权限部分可参见[设备与传感器](/parts/device/)。
