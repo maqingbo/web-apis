@@ -63,23 +63,23 @@
 | --- | --- | --- | --- | --- |
 | 全局环境与宿主对象 | `Window`、`WorkerGlobalScope`、`globalThis`、`Navigator` | [基础与数据模型](/parts/fundamentals/) | WHATWG / 厂商 | 浏览器 |
 | 事件模型 | `EventTarget`、`Event`、`CustomEvent` | [事件模型](/parts/fundamentals/event) | WHATWG | 全端 |
-| 取消操作 | `AbortController`、`AbortSignal` | 专题待补 | WHATWG | 全端 |
-| 定时器与任务队列 | `setTimeout()`、`setInterval()`、`queueMicrotask()` | 专题待补 | WHATWG | 全端 |
+| 取消操作 | `AbortController`、`AbortSignal` | [取消操作](/parts/fundamentals/abort) | WHATWG | 全端 |
+| 定时器与任务队列 | `setTimeout()`、`setInterval()`、`queueMicrotask()` | 机制（见[基础与数据模型](/parts/fundamentals/)「运行机制」；rAF 见性能与观察） | WHATWG | 全端 |
 | 渲染时机与调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Task Scheduling | [性能与观察](/parts/performance/) | W3C / WICG | 浏览器 |
-| URL 与查询串 | `URL`、`URLSearchParams` | 专题待补 | WHATWG | 全端 |
-| 流式数据与背压 | `ReadableStream`、`WritableStream`、`TransformStream`、Streams API | 专题待补 | WHATWG | 全端 |
-| 消息通信 | `postMessage()`、`MessageChannel` / `MessagePort`、`BroadcastChannel` | 专题待补 | WHATWG | 混合 |
-| 对象序列化与复制 | `structuredClone()`、结构化克隆算法、transferable objects | 专题待补 | WHATWG | 全端 |
-| 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | 专题待补 | WHATWG | 全端 |
+| URL 与查询串 | `URL`、`URLSearchParams` | [URL 与查询串](/parts/fundamentals/url) | WHATWG | 全端 |
+| 流式数据与背压 | `ReadableStream`、`WritableStream`、`TransformStream`、Streams API | [Streams](/parts/fundamentals/streams) | WHATWG | 全端 |
+| 消息通信 | `postMessage()`、`MessageChannel` / `MessagePort`、`BroadcastChannel` | [消息通信](/parts/fundamentals/messaging) | WHATWG | 混合 |
+| 对象序列化与复制 | `structuredClone()`、结构化克隆算法、transferable objects | [字节与内存](/parts/fundamentals/memory) | WHATWG | 全端 |
+| 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | 机制（各 API 报错的统一载体，不单开页） | WHATWG | 全端 |
 | 原始内存 | `ArrayBuffer`、Resizable ArrayBuffer、`DataView` | [字节与内存](/parts/fundamentals/memory) | Ecma | 全端 |
 | 数值视图 | TypedArray 家族（`Uint8Array`、`Float32Array` 等） | [字节与内存](/parts/fundamentals/memory) | Ecma | 全端 |
 | 文本编码 | `TextEncoder`、`TextDecoder` 及流式变体、`atob()` / `btoa()` | [文本与编码](/parts/fundamentals/encoding) | WHATWG | 全端 |
 | Blob 与对象 URL | `Blob`、`URL.createObjectURL()`、`Blob.stream()` | [Blob 与文件](/parts/fundamentals/blob-file) | WHATWG | 全端 |
 | 文件对象 | `File`、`FileList`、`FileReader` | [Blob 与文件](/parts/fundamentals/blob-file) | W3C | 浏览器 |
-| 文件选择与本地读写 | `<input type="file">`、HTML Drag and Drop、File System Access API | 专题待补 | WICG / WHATWG | 浏览器 |
-| 数据压缩 | `CompressionStream`、`DecompressionStream` | 专题待补 | WHATWG | 全端 |
+| 文件选择与本地读写 | `<input type="file">`、HTML Drag and Drop、File System Access API | [Blob 与文件](/parts/fundamentals/blob-file) | WICG / WHATWG | 浏览器 |
+| 数据压缩 | `CompressionStream`、`DecompressionStream` | [Blob 与文件](/parts/fundamentals/blob-file) | WHATWG | 全端 |
 | 共享内存 | `SharedArrayBuffer`、`Atomics` | [字节与内存](/parts/fundamentals/memory) | Ecma / WHATWG | 混合 |
-| WebAssembly | WebAssembly、`WebAssembly.instantiate()`、WasmGC | 专题待补 | W3C | 全端 |
+| WebAssembly | WebAssembly、`WebAssembly.instantiate()`、WasmGC | [WebAssembly](/parts/fundamentals/webassembly) | W3C | 全端 |
 | 图像数据 | `ImageData`、`ImageBitmap`、`createImageBitmap()` | [图形与渲染](/parts/draw/) | WHATWG / W3C | 混合 |
 
 ### 2. 文档与界面

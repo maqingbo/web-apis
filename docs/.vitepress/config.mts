@@ -106,11 +106,14 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/fundamentals/' },
+              { text: 'URL 与查询串', link: '/parts/fundamentals/url' },
+              { text: '取消操作', link: '/parts/fundamentals/abort' },
               { text: '事件模型', link: '/parts/fundamentals/event' },
               { text: '字节与内存', link: '/parts/fundamentals/memory' },
-              { text: 'Blob 与文件', link: '/parts/fundamentals/blob-file' },
               { text: '文本与编码', link: '/parts/fundamentals/encoding' },
+              { text: 'Blob 与文件', link: '/parts/fundamentals/blob-file' },
               { text: 'Streams', link: '/parts/fundamentals/streams' },
+              { text: '消息通信', link: '/parts/fundamentals/messaging' },
               { text: 'WebAssembly', link: '/parts/fundamentals/webassembly' }
             ]
           }
