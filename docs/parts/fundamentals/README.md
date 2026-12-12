@@ -1,4 +1,4 @@
-# 平台基础
+# 基础与数据模型
 
 Web API 运行在浏览器提供的宿主环境中。理解全局对象、事件循环、事件模型、取消机制和数据交换方式之后，再学习具体 API，会更容易判断它在哪里可用、如何组合以及何时释放资源。
 
@@ -17,6 +17,7 @@ Web API 运行在浏览器提供的宿主环境中。理解全局对象、事件
 | 消息通信 | `postMessage()`、`MessageChannel`、`MessagePort`、`BroadcastChannel` | 在窗口、iframe 和 Worker 之间传递消息 |
 | 对象序列化与复制 | `structuredClone()`、结构化克隆算法、transferable objects | 在浏览器内部序列化并复制复杂对象，或转移二进制资源所有权 |
 | 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | 表达 Web API 调用失败和全局脚本错误 |
+| 原生代码互操作 | WebAssembly、`WebAssembly.instantiate()`、WasmGC、与 JS 的导入导出 | 以接近原生的性能运行 C / C++ / Rust 代码，是计算密集型能力的底座 |
 
 Promise、JSON、`Atomics` 等能力来自 ECMAScript，但会与 Web API 大量配合使用。学习时需要区分语言能力和宿主环境能力，不必把二者割裂开。结构化克隆支持循环引用、Map、Set、ArrayBuffer 等复杂数据，但不会产生可直接保存或通过 HTTP 交换的公开字符串格式。
 
@@ -37,8 +38,7 @@ Promise、JSON、`Atomics` 等能力来自 ECMAScript，但会与 Web API 大量
 
 ## 已有专题
 
-- [事件](/parts/webApis/event)
-- [BOM 与 Window](/parts/webApis/BOM)
-- [二进制数据与文件](/parts/binary/)
+- [事件](/parts/fundamentals/event)
+- [二进制与流](/parts/binary/)
 - [后台与并发](/parts/workers/)
 - [性能与观察](/parts/performance/)

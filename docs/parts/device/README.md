@@ -1,4 +1,4 @@
-# 设备能力
+# 设备与传感器
 
 浏览器可以在用户授权后访问部分操作系统和硬件能力。此类 API 的隐私风险较高，通常要求 HTTPS、显式权限或用户激活，并且不同浏览器和设备之间的支持差异明显。
 
@@ -18,6 +18,7 @@
 | 游戏与反馈 | Gamepad API、Vibration API | 读取游戏控制器输入或触发设备振动 |
 | 屏幕与电源 | Screen Orientation API、Screen Wake Lock API | 锁定方向或阻止屏幕休眠 |
 | 系统集成 | Web Share API、Contact Picker API、Badging API | 调用系统分享、选择联系人或显示应用徽标 |
+| 支付与数字商品 | Payment Request API、Payment Handler、Digital Goods API | 唤起浏览器与支付应用完成结账，或查询应用内购买商品状态 |
 | 通知与推送 | Notifications API、Push API | 经授权显示系统通知或接收服务器推送 |
 | 凭据与认证器 | Credential Management API、Web Authentication API | 使用密码、公钥凭据或硬件认证器完成登录 |
 | 设备状态 | Battery Status API、Network Information API | 提供电量或连接质量提示，支持度与隐私限制较多 |

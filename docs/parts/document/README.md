@@ -22,6 +22,7 @@
 | 界面模式 | Fullscreen API、Pointer Lock API、Popover API、View Transition API | 控制全屏、指针、浮层和页面视觉过渡 |
 | 动画 | Web Animations API：`Animation`、`KeyframeEffect`、`Element.animate()`、`Document.getAnimations()` | 使用 JavaScript 创建、控制和检查动画时间线 |
 | Web Components | Custom Elements、Shadow DOM、`HTMLTemplateElement` | 创建封装且可复用的原生组件 |
+| 无障碍 | WAI-ARIA、`ariaNotify()`、`inert`、焦点顺序与焦点可见性控制 | 让动态内容和自定义组件能被屏幕阅读器等辅助技术正确识别与操作 |
 
 ## 规范关系
 
@@ -34,8 +35,8 @@ HTML 定义元素语义、解析算法和大量浏览器行为；DOM 定义节�
 ## 已有专题
 
 - [DOM Standard](/parts/document/DOM)
-- [DOM 基础笔记](/parts/webApis/DOM)
+- [DOM 基础笔记](/parts/document/domNotes)
 - [HTML](/parts/document/html)
 - [HTML DOM](/parts/document/htmlDOM)
-- [事件](/parts/webApis/event)
-- [BOM 与 Window](/parts/webApis/BOM)
+- [Web Animations 与 View Transitions](/parts/document/animation)
+- [事件](/parts/fundamentals/event)

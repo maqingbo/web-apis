@@ -75,25 +75,36 @@ Web 平台标准由多个国际组织按领域分工维护，同时包含孵化�
 
 ![Web API 分类整理全景图](./WebAPIS.png)
 
-### 2. 按使用场景划分的 13 大能力目录
+### 2. 按使用场景划分的 13 大分类
 
 > 💡 分类旨在建立结构化的学习路径，实际开发中各模块经常交叉组合使用。
 
-| 领域                               | 主要内容                                                                                             |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [平台基础](/parts/fundamentals/)   | 执行环境、事件循环、事件（EventTarget）、定时器、URL 解析、取消操作（AbortController）和通用数据类型 |
-| [文档与界面](/parts/document/)     | DOM、HTML、Web Components、Shadow DOM、CSSOM、视图窗口以及页面交互                                   |
-| [网络与数据传输](/parts/getData/)  | Fetch、XMLHttpRequest、WebSocket、SSE（EventSource）、WebTransport、FormData 和请求生命周期          |
-| [二进制数据与文件](/parts/binary/) | ArrayBuffer、TypedArray、Blob、File、文本编解码（TextEncoder/Decoder）、流（Streams）和文件系统能力  |
-| [数据存储与缓存](/parts/storage/)  | Web Storage、IndexedDB、Cache Storage、Cookie 管理和存储配额管理                                     |
-| [图形绘制](/parts/draw/)           | Canvas 2D、OffscreenCanvas、SVG、WebGL、WebGPU 和图像数据处理                                        |
-| [音频与视频](/parts/av/)           | 媒体元素（Audio/Video）、MediaStream、Web Audio、WebCodecs 和媒体录制                                |
-| [实时通信](/parts/rtc/)            | WebRTC、媒体轨道、数据通道（RTCDataChannel）、点对点连接和信令                                       |
-| [后台与并发](/parts/workers/)      | Web Worker、Service Worker、Worklet、SharedArrayBuffer、Atomics 和线程间通信                         |
-| [性能与观察](/parts/performance/)  | Performance Timeline、各类 Observer API（Intersection/Resize/Mutation）和用户体验指标                |
-| [安全与权限](/parts/security/)     | 同源策略、CORS、安全上下文、Web Crypto（加密）、WebAuthn、权限模型和用户激活                         |
-| [设备能力](/parts/device/)         | 地理位置、剪贴板、屏幕唤醒、传感器（方向/加速度）和外部硬件访问（Bluetooth/USB/Serial）              |
-| [服务端与系统底层](/parts/server/) | 环境变量、文件系统 I/O、底层网络套接字（TCP/UDP Sockets）、子进程管理和运行时互操作标准（WinterTC）  |
+| 领域                                   | 主要内容                                                                                                                                                                                                                     |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [基础与数据模型](/parts/fundamentals/) | 执行环境、事件循环、事件（EventTarget）、定时器、URL、取消操作（AbortController）与通用数据类型；字节与流（ArrayBuffer/TypedArray、Blob/File、文本编解码、Streams、structuredClone、文件系统能力），WebAssembly 作字节码子项 |
+| [文档与界面](/parts/document/)         | DOM、HTML、Web Components、Shadow DOM、CSSOM、视图窗口与页面交互，含 Web Animations 与 View Transitions                                                                                                                      |
+| [网络与数据传输](/parts/getData/)      | Fetch、XMLHttpRequest、WebSocket、SSE（EventSource）、WebTransport、FormData 与请求生命周期；WebRTC 的连接与信令侧、Payment Request 结算子项                                                                                 |
+| [数据存储与缓存](/parts/storage/)      | Web Storage、IndexedDB、Cache API、Cookie 管理和存储配额管理                                                                                                                                                                 |
+| [图形与渲染](/parts/draw/)             | Canvas 2D、OffscreenCanvas、SVG、WebGL、WebGPU、图像数据处理与 WebXR（沉浸式 AR/VR；元素动画见文档与界面）                                                                                                                                        |
+| [音视频与语音](/parts/av/)             | 媒体元素（Audio/Video）、MediaStream、Web Audio、WebCodecs、媒体录制与 Web Speech；WebRTC 的媒体轨道侧                                                                                                                       |
+| <div style="white-space:nowrap">[并发、后台与推送](/parts/workers/)</div>    | Web Worker、Service Worker、Worklet、SharedArrayBuffer、Atomics、线程间通信，Notification / Push / Background Sync，及 Web App Manifest 与应用化（安装 / 离线 / 快捷方式）                                                                                                        |
+| [设备与传感器](/parts/device/)         | 地理位置、剪贴板、屏幕唤醒、传感器（方向/加速度）和外部硬件访问（Bluetooth/USB/Serial）                                                                                                                                      |
+| [浏览器内建 AI](/parts/ai/)            | 设备端语言模型与提示接口、模型下载与可用性、结构化输出、翻译、摘要与校对（接口仍在演进，以各浏览器发布说明为准）                                                                                                             |
+| [密码学与身份](/parts/crypto/)         | Web Crypto（加密、摘要、签名与密钥管理）、WebAuthn 与 Credential Management                                                                                                                                                  |
+| [安全模型](/parts/security/)           | 同源策略、CORS、安全上下文、权限模型（Permissions Policy）、用户激活与广告隐私防护（Topics / Attribution Reporting / Private State Token / Shared Storage）                                                                                                                                                         |
+| [性能与观察](/parts/performance/)      | Performance Timeline、各类 Observer API（Intersection/Resize/Mutation）和用户体验指标                                                                                                                                        |
+| [服务端与运行时](/parts/server/)       | 环境变量、文件系统 I/O、底层网络套接字（TCP/UDP Sockets）、子进程管理和运行时互操作标准（WinterTC）                                                                                                                          |
+
+上述分类归入**四大块**，侧边栏也按同样顺序分组：
+
+- **基础**：基础与数据模型——事件、流、字节与内存表示、取消与克隆，是理解其余能力的前提。
+- **核心能力**：文档与界面、网络与数据传输、数据存储与缓存、图形与渲染、音视频与语音、并发·后台·推送、设备与传感器、浏览器内建 AI——面向使用场景的并列能力域。
+- **安全与观测**：密码学与身份、安全模型、性能与观察——「密码学与身份」提供加密与凭据这两类可调用能力；「安全模型」是作用在所有能力之上的透镜，规定某个 API 能不能用、需要什么前提；「性能与观察」度量它跑得怎么样。
+- **平台扩展**：服务端与运行时——浏览器之外的 JavaScript 运行时，与本文「执行环境」一节对应。
+
+### 3. API 总索引
+
+同一个 API 常常出现在多个领域的地图里。**[API 总索引](/parts/map/api-index)** 按能力领域汇总所有接口，标明详细讲解位于哪一篇、由哪个标准组织制定、以及能否在服务端运行时使用，并统一了本站的几组用词。查某个 API 该读哪一栏时，从那里开始。
 
 ## 方法论：学习一个 API 的 7 个核心问题
 

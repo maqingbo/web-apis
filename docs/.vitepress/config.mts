@@ -6,6 +6,8 @@ export default defineConfig({
   base,
   outDir: '../dist',
   appearance: 'dark',
+  // 仓库维护用的文件不进入发布产物：ECharts 配置记录、构建脚本与测试草稿。
+  srcExclude: ['**/全景图chart配置代码.md'],
   rewrites: {
     'README.md': 'index.md',
     'parts/map/README.md': 'parts/map/index.md',
@@ -22,7 +24,8 @@ export default defineConfig({
     'parts/security/README.md': 'parts/security/index.md',
     'parts/device/README.md': 'parts/device/index.md',
     'parts/server/README.md': 'parts/server/index.md',
-    'parts/webApis/README.md': 'parts/webApis/index.md'
+    'parts/ai/README.md': 'parts/ai/index.md',
+    'parts/crypto/README.md': 'parts/crypto/index.md'
   },
   title: 'Web API 知识地图',
   description: '系统梳理浏览器 API、运行机制与能力边界',
@@ -89,117 +92,155 @@ export default defineConfig({
     outline: {
       level: [2, 3]
     },
+    // 四大块：基础 → 核心能力 → 安全与观测 → 平台扩展，与 parts/map/README.md 的 13 分类表一一对应。
+    // 「安全与观测」里：密码学与身份是可调用能力域；安全模型是作用在所有能力之上的透镜；性能与观察度量能力表现。
+    // 地基合并（平台基础 + 二进制数据与文件 → 基础与数据模型，Streams/SAB 的唯一正文之家）；
+    // WebRTC 媒体侧归音视频、连接侧归网络；Web Animations/View Transitions 归文档与界面；Web Speech 归音视频；消息与推送归并发·后台。
     sidebar: [
       { text: '总览', link: '/parts/map/' },
+      { text: 'API 总索引', link: '/parts/map/api-index' },
       {
-        text: '平台基础',
+        text: '基础',
         collapsed: false,
         items: [
-          { text: '概览', link: '/parts/fundamentals/' },
-          { text: '事件', link: '/parts/webApis/event' }
+          {
+            text: '基础与数据模型',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/fundamentals/' },
+              { text: '事件', link: '/parts/fundamentals/event' },
+              { text: '二进制与流', link: '/parts/binary/' },
+              { text: 'WebAssembly', link: '/parts/binary/webassembly' }
+            ]
+          }
         ]
       },
       {
-        text: '文档与界面',
+        text: '核心能力',
         collapsed: false,
         items: [
-          { text: '概览', link: '/parts/document/' },
-          { text: 'DOM', link: '/parts/document/DOM' },
-          { text: 'HTML', link: '/parts/document/html' },
-          { text: 'HTML DOM', link: '/parts/document/htmlDOM' }
+          {
+            text: '文档与界面',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/document/' },
+              { text: 'DOM', link: '/parts/document/DOM' },
+              { text: 'DOM 基础笔记', link: '/parts/document/domNotes' },
+              { text: 'HTML', link: '/parts/document/html' },
+              { text: 'HTML DOM', link: '/parts/document/htmlDOM' },
+              { text: 'Web Animations 与 View Transitions', link: '/parts/document/animation' }
+            ]
+          },
+          {
+            text: '网络与数据传输',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/getData/' },
+              { text: 'XMLHttpRequest', link: '/parts/getData/XHR' },
+              { text: 'Fetch', link: '/parts/getData/fetch' },
+              { text: 'Payment Request', link: '/parts/getData/payment' }
+            ]
+          },
+          {
+            text: '数据存储与缓存',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/storage/' },
+              { text: 'Web Storage', link: '/parts/storage/webStorage' },
+              { text: 'IndexedDB', link: '/parts/storage/indexDB' },
+              { text: 'Cache Storage', link: '/parts/storage/cache' }
+            ]
+          },
+          {
+            text: '图形与渲染',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/draw/' },
+              { text: 'SVG', link: '/parts/draw/svg' },
+              { text: 'Canvas 2D', link: '/parts/draw/canvas' },
+              { text: '图像数据与资源', link: '/parts/draw/imageData' },
+              { text: 'OffscreenCanvas', link: '/parts/draw/offscreenCanvas' },
+              { text: 'WebGL', link: '/parts/draw/webgl' },
+              { text: 'Three.js', link: '/parts/draw/threejs' },
+              { text: 'WebGPU', link: '/parts/draw/webGPU' },
+              { text: 'WebXR', link: '/parts/draw/xr' }
+            ]
+          },
+          {
+            text: '音视频与语音',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/av/' },
+              { text: 'Audio', link: '/parts/av/audio' },
+              { text: 'Video', link: '/parts/av/video' },
+              { text: 'Web Speech', link: '/parts/av/speech' },
+              { text: 'WebRTC', link: '/parts/rtc/webRTC' }
+            ]
+          },
+          {
+            text: '并发、后台与推送',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/workers/' },
+              { text: '消息与推送', link: '/parts/workers/push' },
+              { text: 'PWA 与应用化', link: '/parts/workers/pwa' }
+            ]
+          },
+          {
+            text: '设备与传感器',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/device/' }
+            ]
+          },
+          {
+            text: '浏览器内建 AI',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/ai/' }
+            ]
+          }
         ]
       },
       {
-        text: '网络与数据传输',
+        text: '安全与观测',
         collapsed: false,
         items: [
-          { text: '概览', link: '/parts/getData/' },
-          { text: 'XMLHttpRequest', link: '/parts/getData/XHR' },
-          { text: 'Fetch', link: '/parts/getData/fetch' }
+          {
+            text: '密码学与身份',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/crypto/' }
+            ]
+          },
+          {
+            text: '安全模型',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/security/' },
+              { text: '广告与隐私', link: '/parts/security/privacy' }
+            ]
+          },
+          {
+            text: '性能与观察',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/performance/' }
+            ]
+          }
         ]
       },
       {
-        text: '二进制数据与文件',
+        text: '平台扩展',
         collapsed: false,
         items: [
-          { text: '概览', link: '/parts/binary/' },
-          { text: '收集箱', link: '/parts/binary/inBox' }
-        ]
-      },
-      {
-        text: '数据存储与缓存',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/storage/' },
-          { text: 'Web Storage', link: '/parts/storage/webStorage' },
-          { text: 'IndexedDB', link: '/parts/storage/indexDB' },
-          { text: 'Cache Storage', link: '/parts/storage/cache' }
-        ]
-      },
-      {
-        text: '图形绘制',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/draw/' },
-          { text: 'SVG', link: '/parts/draw/svg' },
-          { text: 'Canvas 2D', link: '/parts/draw/canvas' },
-          { text: '图像数据与资源', link: '/parts/draw/imageData' },
-          { text: 'OffscreenCanvas', link: '/parts/draw/offscreenCanvas' },
-          { text: 'WebGL', link: '/parts/webApis/WebGL' },
-          { text: 'Three.js', link: '/parts/draw/threejs' },
-          { text: 'WebGPU', link: '/parts/draw/webGPU' }
-        ]
-      },
-      {
-        text: '音频与视频',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/av/' },
-          { text: 'Audio', link: '/parts/av/audio' },
-          { text: 'Video', link: '/parts/av/video' }
-        ]
-      },
-      {
-        text: '实时通信',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/rtc/' },
-          { text: 'WebRTC', link: '/parts/rtc/webRTC' }
-        ]
-      },
-      {
-        text: '后台与并发',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/workers/' }
-        ]
-      },
-      {
-        text: '性能与观察',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/performance/' }
-        ]
-      },
-      {
-        text: '安全与权限',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/security/' }
-        ]
-      },
-      {
-        text: '设备能力',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/device/' }
-        ]
-      },
-      {
-        text: '服务端与系统底层',
-        collapsed: false,
-        items: [
-          { text: '概览', link: '/parts/server/' }
+          {
+            text: '服务端与运行时',
+            collapsed: false,
+            items: [
+              { text: '概览', link: '/parts/server/' }
+            ]
+          }
         ]
       }
     ]

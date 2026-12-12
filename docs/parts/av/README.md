@@ -1,4 +1,4 @@
-# 音频与视频
+# 音视频与语音
 
 浏览器音视频能力可以分为播放、采集、处理、编解码、录制和输出控制。它们共享时间轴、媒体轨道、编解码格式、设备权限和自动播放策略等概念。
 
@@ -29,5 +29,6 @@
 
 - [Audio](/parts/av/audio)
 - [Video](/parts/av/video)
-- [实时通信](/parts/rtc/)
-- [设备能力](/parts/device/)
+- [Web Speech](/parts/av/speech)
+- [WebRTC（媒体与轨道侧）](/parts/rtc/webRTC)
+- [设备与传感器](/parts/device/)

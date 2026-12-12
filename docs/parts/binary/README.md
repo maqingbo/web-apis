@@ -1,4 +1,6 @@
-# 二进制数据与文件
+# 二进制与流
+
+> 本页是「基础与数据模型」分类下的字节、内存与流式数据子页。
 
 二进制相关 API 解决数据如何存放、解释、编码、传输和持久化。理解某个类型是否拥有底层数据、是否只是视图、是否可转移，以及能否流式处理，可以避免不必要的复制和内存占用。
 
@@ -27,6 +29,6 @@
 
 ## 已有专题
 
-- [ArrayBuffer、编码、Blob 与 File 收集箱](/parts/binary/inBox)
+- [WebAssembly](/parts/binary/webassembly)
 - [网络与数据传输](/parts/getData/)
-- [客户端存储](/parts/storage/)
+- [数据存储与缓存](/parts/storage/)

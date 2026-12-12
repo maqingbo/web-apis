@@ -1,4 +1,4 @@
-# 后台与并发
+# 并发、后台与推送
 
 Worker 允许脚本在页面主线程之外运行，适合计算、网络代理、后台事件和跨页面协调。不同 Worker 的所有者、生命周期、全局对象和可用 API 不同，不能互相替代。
 
@@ -18,6 +18,8 @@ Worker 允许脚本在页面主线程之外运行，适合计算、网络代理�
 | 共享内存 | `SharedArrayBuffer`、`Atomics` | 在代理之间共享内存并进行原子同步，要求跨源隔离 |
 | 离线与缓存 | `FetchEvent`、Cache API、Clients API | 拦截请求、返回缓存响应并与页面通信 |
 | 后台能力 | Push API、Notifications API、Background Sync API | 在符合条件时接收推送、显示通知或重试任务 |
+| 应用化与安装 | Web App Manifest、`beforeinstallprompt`、`prompt()`、`file_handlers`、`protocol_handlers`、应用快捷方式、Window Controls Overlay | 把网页安装为独立应用，并与操作系统的应用入口、文件与协议关联 |
+| 周期性后台任务 | Periodic Background Sync API | 按间隔在后台刷新内容，与一次性 Background Sync 的触发条件不同 |
 
 ## 生命周期
 
@@ -34,7 +36,9 @@ BroadcastChannel 负责传递消息，Web Locks 负责协调同源上下文对�
 
 ## 相关专题
 
+- [消息与推送](/parts/workers/push)
+- [PWA 与应用化](/parts/workers/pwa)
 - [平台基础](/parts/fundamentals/)
 - [网络与数据传输](/parts/getData/)
-- [客户端存储](/parts/storage/)
-- [音频与视频](/parts/av/)
+- [数据存储与缓存](/parts/storage/)
+- [音视频与语音](/parts/av/)

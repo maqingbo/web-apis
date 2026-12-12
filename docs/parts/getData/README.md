@@ -18,6 +18,7 @@
 | 后台发送 | Beacon API：`navigator.sendBeacon()` | 页面退出阶段发送少量数据 |
 | 网络代理 | Service Worker、`FetchEvent` | 拦截请求，实现离线、缓存和自定义响应 |
 | 连接状态 | `navigator.onLine`、Network Information API | 提供有限的在线或网络质量提示，不能替代真实请求检测 |
+| 本机与内网访问 | 受 Local Network Access 约束的请求（详见[安全模型](/parts/security/)） | 公网页面访问 `localhost` 或内网地址需要用户授权与响应头配合，Fetch 与 XHR 已受影响 |
 
 ## 选择与边界
 
@@ -36,5 +37,6 @@
 
 - [Fetch](/parts/getData/fetch)
 - [XMLHttpRequest](/parts/getData/XHR)
-- [客户端存储与缓存](/parts/storage/)
-- [安全与权限](/parts/security/)
+- [Payment Request](/parts/getData/payment)
+- [数据存储与缓存](/parts/storage/)
+- [安全模型](/parts/security/)
