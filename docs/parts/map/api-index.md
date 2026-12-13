@@ -124,8 +124,8 @@
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
 | 键值存储 | Web Storage：`localStorage`、`sessionStorage`、`StorageEvent` | [Web Storage](/parts/storage/webStorage) | WHATWG | 混合 |
-| 结构化数据库 | IndexedDB：`IDBFactory`、`IDBDatabase`、`IDBTransaction`、`IDBObjectStore`、`IDBIndex` | 专题待补 | W3C | 浏览器 |
-| 请求响应缓存 | Cache API：`caches`、`CacheStorage`、`Cache` | 专题待补 | W3C | 浏览器 |
+| 结构化数据库 | IndexedDB：`IDBFactory`、`IDBDatabase`、`IDBTransaction`、`IDBObjectStore`、`IDBIndex` | [IndexedDB](/parts/storage/indexDB) | W3C | 浏览器 |
+| 请求响应缓存 | Cache API：`caches`、`CacheStorage`、`Cache` | [Cache API](/parts/storage/cache) | W3C | 浏览器 |
 | HTTP 状态存储 | Cookie、`document.cookie`、Cookie Store API | 专题待补 | WHATWG / 厂商 | 浏览器 |
 | 配额与持久化 | Storage API：`navigator.storage.estimate()`、`persist()`、`persisted()` | 专题待补 | W3C | 混合 |
 | 站点私有文件系统 | Origin Private File System、`navigator.storage.getDirectory()` | 专题待补 | W3C | 浏览器 |
