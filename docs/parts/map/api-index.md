@@ -107,12 +107,12 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| HTTP 请求 | Fetch API：`fetch()`、`Request`、`Response`、`Headers` | 专题待补 | WHATWG | 全端 |
+| HTTP 请求 | Fetch API：`fetch()`、`Request`、`Response`、`Headers` | [Fetch](/parts/getData/fetch) | WHATWG | 全端 |
 | 传统 HTTP 请求 | `XMLHttpRequest`、`ProgressEvent` | [XMLHttpRequest](/parts/getData/XHR) | WHATWG | 混合 |
 | 请求体与表单编码 | `FormData`、`URLSearchParams`、Blob、ArrayBuffer | 机制（并入 Fetch / XHR，见[网络与数据传输](/parts/getData/)） | WHATWG | 全端 |
-| 服务端单向推送 | Server-Sent Events、`EventSource` | 专题待补 | WHATWG | 全端 |
-| 双向长连接 | WebSocket API：`WebSocket` | 专题待补 | WHATWG / IETF | 混合 |
-| 低延迟多路传输 | WebTransport：`WebTransport`、`WebTransportBiDirectionalStream` | 专题待补 | WICG / IETF | 混合 |
+| 服务端单向推送 | Server-Sent Events、`EventSource` | [SSE（服务端推送）](/parts/getData/sse) | WHATWG | 全端 |
+| 双向长连接 | WebSocket API：`WebSocket` | [WebSocket](/parts/getData/websocket) | WHATWG / IETF | 混合 |
+| 低延迟多路传输 | WebTransport：`WebTransport`、`WebTransportBiDirectionalStream` | [WebTransport](/parts/getData/webtransport) | WICG / IETF | 混合 |
 | 页面退出时发送 | Beacon API：`navigator.sendBeacon()` | 机制（见[网络与数据传输](/parts/getData/)） | W3C | 浏览器 |
 | 连接状态 | `navigator.onLine`、Network Information API | 机制（见[网络与数据传输](/parts/getData/)） | W3C | 浏览器 |
 | 本机与内网访问 | Local Network Access 对请求的影响 | [安全模型](/parts/security/) | WICG | 浏览器 |

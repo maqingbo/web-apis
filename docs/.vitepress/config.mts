@@ -143,6 +143,9 @@ export default defineConfig({
               { text: '概览', link: '/parts/getData/' },
               { text: 'XMLHttpRequest', link: '/parts/getData/XHR' },
               { text: 'Fetch', link: '/parts/getData/fetch' },
+              { text: 'SSE（服务端推送）', link: '/parts/getData/sse' },
+              { text: 'WebSocket', link: '/parts/getData/websocket' },
+              { text: 'WebTransport', link: '/parts/getData/webtransport' },
               { text: 'Payment Request', link: '/parts/getData/payment' }
             ]
           },

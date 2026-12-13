@@ -6,41 +6,38 @@ tier: T0
 
 浏览器提供多种网络能力。它们的差异不仅是调用方式，还包括连接模型、数据流方向、缓存策略、跨源限制、取消方式和支持的执行环境。
 
-下面的 API 地图表示本分类计划覆盖的知识范围，不代表每一项都已经有独立文章。
-
 ## API 地图
 
-| 场景 | 主要接口与 API | 特点 |
+| 场景 | 正文 | 主要接口与 API |
 | --- | --- | --- |
-| HTTP 请求 | Fetch API：`fetch()`、`Request`、`Response`、`Headers` | 基于 Promise，可与 Streams、Service Worker 组合 |
-| 传统 HTTP 请求 | `XMLHttpRequest`、`ProgressEvent` | 基于事件，仍常用于监控上传进度 |
-| 请求体与表单 | `FormData`、`URLSearchParams`、Blob、ArrayBuffer | 构造表单、URL 编码或二进制请求体 |
-| 流式传输 | `ReadableStream`、`WritableStream`、`TransformStream` | 分块消费、转换数据并处理背压 |
-| 服务端单向推送 | Server-Sent Events、`EventSource` | 服务器通过 HTTP 持续向页面发送文本事件 |
-| 双向长连接 | WebSocket API：`WebSocket` | 在单条连接上双向传输消息 |
-| 低延迟传输 | WebTransport API | 基于 HTTP/3 提供流和不可靠数据报，支持度仍需确认 |
-| 后台发送 | Beacon API：`navigator.sendBeacon()` | 页面退出阶段发送少量数据 |
-| 网络代理 | Service Worker、`FetchEvent` | 拦截请求，实现离线、缓存和自定义响应 |
-| 连接状态 | `navigator.onLine`、Network Information API | 提供有限的在线或网络质量提示，不能替代真实请求检测 |
-| 本机与内网访问 | 受 Local Network Access 约束的请求（详见[安全模型](/parts/security/)） | 公网页面访问 `localhost` 或内网地址需要用户授权与响应头配合，Fetch 与 XHR 已受影响 |
+| HTTP 请求 | [Fetch](/parts/getData/fetch) | `fetch()`、`Request`、`Response`、`Headers` |
+| 传统 HTTP 请求 | [XMLHttpRequest](/parts/getData/XHR) | `XMLHttpRequest`、`ProgressEvent` |
+| 请求体与表单 | 机制（并入 Fetch / XHR 讲） | `FormData`、`URLSearchParams`、Blob、ArrayBuffer |
+| 流式传输 | [Streams](/parts/fundamentals/streams)（正文在基础组） | `ReadableStream`、`WritableStream`、`TransformStream` |
+| 服务端单向推送 | [SSE（服务端推送）](/parts/getData/sse) | Server-Sent Events、`EventSource` |
+| 双向长连接 | [WebSocket](/parts/getData/websocket) | `WebSocket` |
+| 低延迟多路传输 | [WebTransport](/parts/getData/webtransport) | HTTP/3 双向 / 单向流与数据报 |
+| 页面退出时发送 | 机制（见 Fetch 页的 keepalive 与 Beacon） | `navigator.sendBeacon()` |
+| 网络代理 | [并发、后台与推送](/parts/workers/) | Service Worker、`FetchEvent` |
+| 连接状态 | 机制（`navigator.onLine`、Network Information API） | 仅粗粒度提示，不能替代真实请求检测 |
+| 本机与内网访问 | [安全模型](/parts/security/) | Local Network Access 的请求约束 |
 
 ## 选择与边界
 
-| 场景 | 常用选择 |
+| 场景 | 选择 |
 | --- | --- |
-| 普通 HTTP 请求 | Fetch |
-| 流式读取响应 | Fetch + `ReadableStream` |
-| 监控上传进度 | `XMLHttpRequest` |
-| 服务端单向推送 | Server-Sent Events |
-| 双向消息 | WebSocket |
-| 页面卸载时发送少量数据 | Beacon |
+| 普通 HTTP 请求 | [Fetch](/parts/getData/fetch) |
+| 流式读取响应 | Fetch + [Streams](/parts/fundamentals/streams) |
+| 监控上传进度 | [XMLHttpRequest](/parts/getData/XHR) |
+| 服务端单向推送 | [SSE](/parts/getData/sse) |
+| 双向消息 | [WebSocket](/parts/getData/websocket) |
+| 低延迟 / 可丢数据 / 多路流 | [WebTransport](/parts/getData/webtransport) |
+| 页面卸载时发送少量数据 | Beacon（机制，见 Fetch 页） |
 
-网络请求还会受到 URL、HTTP、缓存、Cookie、同源策略和 CORS 的共同影响。Fetch 成功完成只表示收到了 HTTP 响应；`404`、`500` 等状态通常不会让 Promise 自动变为 rejected。
+网络请求还会受到 URL、HTTP、缓存、Cookie、同源策略和 CORS 的共同影响。Fetch 成功完成只表示收到了 HTTP 响应；`404`、`500` 等状态通常不会让 Promise 自动变为 rejected（详见 Fetch 页的机制拆解）。
 
-## 已有专题
+## 深入
 
-- [Fetch](/parts/getData/fetch)
-- [XMLHttpRequest](/parts/getData/XHR)
-- [Payment Request](/parts/getData/payment)
-- [数据存储与缓存](/parts/storage/)
-- [安全模型](/parts/security/)
+- [API 总索引](/parts/map/api-index)：全站归属与正文位置
+- [数据存储与缓存](/parts/storage/)：Cache API 与 HTTP 缓存的对照
+- [安全模型](/parts/security/)：同源策略、CORS、权限与请求约束
