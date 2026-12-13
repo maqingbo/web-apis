@@ -100,7 +100,15 @@ const data = await res.json();   // body 也可能解析失败（非 JSON），�
 
 ## 生态与常见上层库
 
-裸写 fetch 的重复样板（错误检查、重试、超时、鉴权头）催生了封装层：**axios**（封装 XHR 起家，新版本兼容 fetch）、**ky**（轻量 fetch 封装，重试 / 钩子）、**ofetch**（Nuxt 系的 fetch 封装）。选型上：要拦截器 / 全局配置选 axios；在意体积、想保持 fetch 语义选 ky / ofetch。它们都是"封装 Fetch 这层原生 API"，不占独立正文页。
+裸写 fetch 的重复样板（错误检查、重试、超时、鉴权头）催生了封装层：
+
+| 库 | 定位 / 特点 | 何时选它 |
+| --- | --- | --- |
+| axios | 封装 XHR 起家，新版本兼容 fetch；拦截器、全局配置 | 要拦截器 / 统一错误处理 / 全局配置 |
+| ky | 轻量 fetch 封装，带重试 / 钩子 | 在意体积、想保持 fetch 语义 |
+| ofetch | Nuxt 系的 fetch 封装，自动 JSON / 重试 | Nuxt 生态或要开箱即用的默认行为 |
+
+> 都是"封装 Fetch 这层原生 API"的库，不占独立正文页。
 
 ## 延伸阅读
 

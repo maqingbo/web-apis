@@ -57,4 +57,12 @@ tier: T1
 
 ## 生态与常见上层库
 
-裸写 Wasm 很少，通常靠工具链产出：Emscripten（C/C++ → Wasm 及 JS 胶水层）、wasm-bindgen / WasmPack（Rust ↔ JS 互操作）、AssemblyScript（TypeScript 子集 → Wasm）。都是对接原生 WebAssembly 接口的工具，非独立 API 族。
+裸写 Wasm 很少，通常靠工具链产出：
+
+| 工具 | 定位 / 特点 | 何时选它 |
+| --- | --- | --- |
+| Emscripten | C/C++ → Wasm，并生成对接 JS / 浏览器 API 的胶水层 | 移植现成的 C/C++ 库 |
+| wasm-bindgen / WasmPack | Rust ↔ Wasm ↔ JS 的类型安全互操作 | 用 Rust 写、要频繁和 JS 对象交互 |
+| AssemblyScript | TypeScript 语法子集 → Wasm | 前端同学用熟悉语法直接产出 Wasm |
+
+> 都是对接原生 WebAssembly 接口的工具链 / 绑定层，非独立 API 族。
