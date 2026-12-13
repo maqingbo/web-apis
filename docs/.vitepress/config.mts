@@ -156,7 +156,10 @@ export default defineConfig({
               { text: '概览', link: '/parts/storage/' },
               { text: 'Web Storage', link: '/parts/storage/webStorage' },
               { text: 'IndexedDB', link: '/parts/storage/indexDB' },
-              { text: 'Cache API', link: '/parts/storage/cache' }
+              { text: 'Cache API', link: '/parts/storage/cache' },
+              { text: 'Cookie', link: '/parts/storage/cookie' },
+              { text: '配额与持久化', link: '/parts/storage/quota' },
+              { text: 'OPFS', link: '/parts/storage/opfs' }
             ]
           },
           {

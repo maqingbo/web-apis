@@ -126,9 +126,9 @@
 | 键值存储 | Web Storage：`localStorage`、`sessionStorage`、`StorageEvent` | [Web Storage](/parts/storage/webStorage) | WHATWG | 混合 |
 | 结构化数据库 | IndexedDB：`IDBFactory`、`IDBDatabase`、`IDBTransaction`、`IDBObjectStore`、`IDBIndex` | [IndexedDB](/parts/storage/indexDB) | W3C | 浏览器 |
 | 请求响应缓存 | Cache API：`caches`、`CacheStorage`、`Cache` | [Cache API](/parts/storage/cache) | W3C | 浏览器 |
-| HTTP 状态存储 | Cookie、`document.cookie`、Cookie Store API | 专题待补 | WHATWG / 厂商 | 浏览器 |
-| 配额与持久化 | Storage API：`navigator.storage.estimate()`、`persist()`、`persisted()` | 专题待补 | W3C | 混合 |
-| 站点私有文件系统 | Origin Private File System、`navigator.storage.getDirectory()` | 专题待补 | W3C | 浏览器 |
+| HTTP 状态存储 | Cookie、`document.cookie`、Cookie Store API | [Cookie](/parts/storage/cookie) | WHATWG / 厂商 | 浏览器 |
+| 配额与持久化 | Storage API：`navigator.storage.estimate()`、`persist()`、`persisted()` | [配额与持久化](/parts/storage/quota) | W3C | 混合 |
+| 站点私有文件系统 | Origin Private File System、`navigator.storage.getDirectory()` | [OPFS](/parts/storage/opfs) | W3C | 浏览器 |
 | 第三方存储访问 | Storage Access API | [安全模型](/parts/security/) | WICG | 浏览器 |
 
 ### 5. 图形与渲染

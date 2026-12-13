@@ -13,9 +13,9 @@ tier: T0
 | 键值存储 | [Web Storage](/parts/storage/webStorage) | `localStorage`、`sessionStorage`、`StorageEvent` |
 | 结构化数据库 | [IndexedDB](/parts/storage/indexDB) | `IDBFactory`、`IDBDatabase`、`IDBTransaction`、`IDBObjectStore`、`IDBIndex` |
 | 请求响应缓存 | [Cache API](/parts/storage/cache) | `CacheStorage`、`Cache` |
-| HTTP 状态 | 专题待补 | Cookie、`document.cookie`、Cookie Store API |
-| 配额与持久化 | 专题待补 | Storage API：`navigator.storage.estimate()`、`persist()` |
-| 私有文件系统 | 专题待补 | Origin Private File System、`navigator.storage.getDirectory()` |
+| HTTP 状态 | [Cookie](/parts/storage/cookie) | `document.cookie`、`Set-Cookie`、Cookie Store API |
+| 配额与持久化 | [配额与持久化](/parts/storage/quota) | Storage API：`navigator.storage.estimate()`、`persist()` |
+| 私有文件系统 | [OPFS](/parts/storage/opfs) | Origin Private File System、`navigator.storage.getDirectory()` |
 | 第三方存储访问 | [安全模型](/parts/security/) | Storage Access API |
 
 ## 选择参考
@@ -25,8 +25,8 @@ tier: T0
 | 少量、可丢失的字符串配置 | [Web Storage](/parts/storage/webStorage) |
 | 需要查询、索引或事务的数据 | [IndexedDB](/parts/storage/indexDB) |
 | 离线保存网络响应 | [Cache API](/parts/storage/cache) |
-| 必须随 HTTP 请求发送的状态 | Cookie（专题待补） |
-| 大文件或接近文件系统的读写 | OPFS / File System API（专题待补） |
+| 必须随 HTTP 请求发送的状态 | [Cookie](/parts/storage/cookie) |
+| 大文件或接近文件系统的读写 | [OPFS](/parts/storage/opfs) / File System Access |
 
 浏览器可能根据配额、隐私策略和存储压力清理数据。重要业务数据不能只依赖客户端副本，还应考虑持久化授权、版本迁移、异常恢复和服务端同步。
 
