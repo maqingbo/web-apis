@@ -172,7 +172,6 @@ export default defineConfig({
               { text: '图像数据与资源', link: '/parts/draw/imageData' },
               { text: 'OffscreenCanvas', link: '/parts/draw/offscreenCanvas' },
               { text: 'WebGL', link: '/parts/draw/webgl' },
-              { text: 'Three.js', link: '/parts/draw/threejs' },
               { text: 'WebGPU', link: '/parts/draw/webGPU' },
               { text: 'WebXR', link: '/parts/draw/xr' }
             ]

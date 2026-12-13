@@ -139,7 +139,6 @@
 | 二维绘制 | Canvas API、`HTMLCanvasElement`、`CanvasRenderingContext2D`、`Path2D` | [Canvas 2D](/parts/draw/canvas) | WHATWG | 浏览器 |
 | 离屏绘制 | `OffscreenCanvas`、`createImageBitmap()` | [OffscreenCanvas](/parts/draw/offscreenCanvas) | WHATWG | 浏览器 |
 | 三维与 GPU 绘制 | WebGL、WebGL 2、`WebGLRenderingContext`、`WebGL2RenderingContext` | [WebGL](/parts/draw/webgl) | Khronos | 浏览器 |
-| 上层渲染库 | Three.js（场景图、相机、材质、模型加载） | [Three.js](/parts/draw/threejs) | 非标准 | 浏览器 |
 | 现代 GPU | WebGPU：`GPU`、`GPUAdapter`、`GPUDevice`、`GPUCanvasContext` | [WebGPU](/parts/draw/webGPU) | W3C | 浏览器 |
 | 像素数据与解码 | `ImageData`、`ImageBitmap`、`createImageBitmap()` | [图像数据与资源](/parts/draw/imageData) | WHATWG / W3C | 混合 |
 | CSS 绘制扩展 | CSS Painting API、`registerPaint()` | 机制（见[图形与渲染](/parts/draw/)） | W3C | 浏览器 |
