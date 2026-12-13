@@ -10,13 +10,13 @@ tier: T0
 
 | 场景 | 正文 | 主要接口与 API |
 | --- | --- | --- |
-| HTTP 请求 | [Fetch](/parts/getData/fetch) | `fetch()`、`Request`、`Response`、`Headers` |
 | 传统 HTTP 请求 | [XMLHttpRequest](/parts/getData/XHR) | `XMLHttpRequest`、`ProgressEvent` |
+| HTTP 请求 | [Fetch](/parts/getData/fetch) | `fetch()`、`Request`、`Response`、`Headers` |
 | 请求体与表单 | 机制（并入 Fetch / XHR 讲） | `FormData`、`URLSearchParams`、Blob、ArrayBuffer |
-| 流式传输 | [Streams](/parts/fundamentals/streams)（正文在基础组） | `ReadableStream`、`WritableStream`、`TransformStream` |
 | 服务端单向推送 | [SSE（服务端推送）](/parts/getData/sse) | Server-Sent Events、`EventSource` |
 | 双向长连接 | [WebSocket](/parts/getData/websocket) | `WebSocket` |
 | 低延迟多路传输 | [WebTransport](/parts/getData/webtransport) | HTTP/3 双向 / 单向流与数据报 |
+| 流式传输 | [Streams](/parts/fundamentals/streams)（正文在基础组） | `ReadableStream`、`WritableStream`、`TransformStream` |
 | 页面退出时发送 | 机制（见 Fetch 页的 keepalive 与 Beacon） | `navigator.sendBeacon()` |
 | 网络代理 | [并发、后台与推送](/parts/workers/) | Service Worker、`FetchEvent` |
 | 连接状态 | 机制（`navigator.onLine`、Network Information API） | 仅粗粒度提示，不能替代真实请求检测 |

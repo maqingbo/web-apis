@@ -10,10 +10,10 @@ tier: T0
 
 | 能力 | 正文 | 主要接口与 API |
 | --- | --- | --- |
+| HTTP 状态 | [Cookie](/parts/storage/cookie) | `document.cookie`、`Set-Cookie`、Cookie Store API |
 | 键值存储 | [Web Storage](/parts/storage/webStorage) | `localStorage`、`sessionStorage`、`StorageEvent` |
 | 结构化数据库 | [IndexedDB](/parts/storage/indexDB) | `IDBFactory`、`IDBDatabase`、`IDBTransaction`、`IDBObjectStore`、`IDBIndex` |
 | 请求响应缓存 | [Cache API](/parts/storage/cache) | `CacheStorage`、`Cache` |
-| HTTP 状态 | [Cookie](/parts/storage/cookie) | `document.cookie`、`Set-Cookie`、Cookie Store API |
 | 配额与持久化 | [配额与持久化](/parts/storage/quota) | Storage API：`navigator.storage.estimate()`、`persist()` |
 | 私有文件系统 | [OPFS](/parts/storage/opfs) | Origin Private File System、`navigator.storage.getDirectory()` |
 | 第三方存储访问 | [安全模型](/parts/security/) | Storage Access API |

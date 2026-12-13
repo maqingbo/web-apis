@@ -107,15 +107,15 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/fundamentals/' },
-              { text: 'URL 与查询串', link: '/parts/fundamentals/url' },
-              { text: '取消操作', link: '/parts/fundamentals/abort' },
               { text: '事件模型', link: '/parts/fundamentals/event' },
+              { text: '消息通信', link: '/parts/fundamentals/messaging' },
+              { text: 'Blob 与文件', link: '/parts/fundamentals/blob-file' },
               { text: '字节与内存', link: '/parts/fundamentals/memory' },
               { text: '文本与编码', link: '/parts/fundamentals/encoding' },
-              { text: 'Blob 与文件', link: '/parts/fundamentals/blob-file' },
+              { text: 'URL 与查询串', link: '/parts/fundamentals/url' },
               { text: 'Streams', link: '/parts/fundamentals/streams' },
-              { text: '消息通信', link: '/parts/fundamentals/messaging' },
-              { text: 'WebAssembly', link: '/parts/fundamentals/webassembly' }
+              { text: 'WebAssembly', link: '/parts/fundamentals/webassembly' },
+              { text: '取消操作', link: '/parts/fundamentals/abort' }
             ]
           }
         ]
@@ -142,11 +142,11 @@ export default defineConfig({
             items: [
               { text: '概览', link: '/parts/getData/' },
               { text: 'XMLHttpRequest', link: '/parts/getData/XHR' },
-              { text: 'Fetch', link: '/parts/getData/fetch' },
               { text: 'SSE（服务端推送）', link: '/parts/getData/sse' },
               { text: 'WebSocket', link: '/parts/getData/websocket' },
-              { text: 'WebTransport', link: '/parts/getData/webtransport' },
-              { text: 'Payment Request', link: '/parts/getData/payment' }
+              { text: 'Fetch', link: '/parts/getData/fetch' },
+              { text: 'Payment Request', link: '/parts/getData/payment' },
+              { text: 'WebTransport', link: '/parts/getData/webtransport' }
             ]
           },
           {
@@ -154,10 +154,10 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/storage/' },
+              { text: 'Cookie', link: '/parts/storage/cookie' },
               { text: 'Web Storage', link: '/parts/storage/webStorage' },
               { text: 'IndexedDB', link: '/parts/storage/indexDB' },
               { text: 'Cache API', link: '/parts/storage/cache' },
-              { text: 'Cookie', link: '/parts/storage/cookie' },
               { text: '配额与持久化', link: '/parts/storage/quota' },
               { text: 'OPFS', link: '/parts/storage/opfs' }
             ]
