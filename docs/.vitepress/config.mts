@@ -97,6 +97,7 @@ export default defineConfig({
     sidebar: [
       { text: '总览', link: '/parts/map/' },
       { text: 'API 总索引', link: '/parts/map/api-index' },
+      { text: '其他机制', link: '/parts/map/misc' },
       {
         text: '基础',
         collapsed: false,

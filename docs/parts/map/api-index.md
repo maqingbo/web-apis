@@ -70,7 +70,7 @@
 | 流式数据与背压 | `ReadableStream`、`WritableStream`、`TransformStream`、Streams API | [Streams](/parts/fundamentals/streams) | WHATWG | 全端 |
 | 消息通信 | `postMessage()`、`MessageChannel` / `MessagePort`、`BroadcastChannel` | [消息通信](/parts/fundamentals/messaging) | WHATWG | 混合 |
 | 对象序列化与复制 | `structuredClone()`、结构化克隆算法、transferable objects | [字节与内存](/parts/fundamentals/memory) | WHATWG | 全端 |
-| 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | 机制（各 API 报错的统一载体，不单开页） | WHATWG | 全端 |
+| 通用错误 | `DOMException`、`ErrorEvent`、`PromiseRejectionEvent` | [其他机制](/parts/map/misc) | WHATWG | 全端 |
 | 原始内存 | `ArrayBuffer`、Resizable ArrayBuffer、`DataView` | [字节与内存](/parts/fundamentals/memory) | Ecma | 全端 |
 | 数值视图 | TypedArray 家族（`Uint8Array`、`Float32Array` 等） | [字节与内存](/parts/fundamentals/memory) | Ecma | 全端 |
 | 文本编码 | `TextEncoder`、`TextDecoder` 及流式变体、`atob()` / `btoa()` | [文本与编码](/parts/fundamentals/encoding) | WHATWG | 全端 |
@@ -109,12 +109,12 @@
 | --- | --- | --- | --- | --- |
 | HTTP 请求 | Fetch API：`fetch()`、`Request`、`Response`、`Headers` | 专题待补 | WHATWG | 全端 |
 | 传统 HTTP 请求 | `XMLHttpRequest`、`ProgressEvent` | [XMLHttpRequest](/parts/getData/XHR) | WHATWG | 混合 |
-| 请求体与表单编码 | `FormData`、`URLSearchParams`、Blob、ArrayBuffer | 专题待补 | WHATWG | 全端 |
+| 请求体与表单编码 | `FormData`、`URLSearchParams`、Blob、ArrayBuffer | 机制（并入 Fetch / XHR，见[网络与数据传输](/parts/getData/)） | WHATWG | 全端 |
 | 服务端单向推送 | Server-Sent Events、`EventSource` | 专题待补 | WHATWG | 全端 |
 | 双向长连接 | WebSocket API：`WebSocket` | 专题待补 | WHATWG / IETF | 混合 |
 | 低延迟多路传输 | WebTransport：`WebTransport`、`WebTransportBiDirectionalStream` | 专题待补 | WICG / IETF | 混合 |
-| 页面退出时发送 | Beacon API：`navigator.sendBeacon()` | 专题待补 | W3C | 浏览器 |
-| 连接状态 | `navigator.onLine`、Network Information API | 专题待补 | W3C | 浏览器 |
+| 页面退出时发送 | Beacon API：`navigator.sendBeacon()` | 机制（见[网络与数据传输](/parts/getData/)） | W3C | 浏览器 |
+| 连接状态 | `navigator.onLine`、Network Information API | 机制（见[网络与数据传输](/parts/getData/)） | W3C | 浏览器 |
 | 本机与内网访问 | Local Network Access 对请求的影响 | [安全模型](/parts/security/) | WICG | 浏览器 |
 | 流式传输 | `ReadableStream` 消费响应 | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
 | 网络代理 | Service Worker、`FetchEvent` | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
@@ -142,8 +142,8 @@
 | 上层渲染库 | Three.js（场景图、相机、材质、模型加载） | [Three.js](/parts/draw/threejs) | 非标准 | 浏览器 |
 | 现代 GPU | WebGPU：`GPU`、`GPUAdapter`、`GPUDevice`、`GPUCanvasContext` | [WebGPU](/parts/draw/webGPU) | W3C | 浏览器 |
 | 像素数据与解码 | `ImageData`、`ImageBitmap`、`createImageBitmap()` | [图像数据与资源](/parts/draw/imageData) | WHATWG / W3C | 混合 |
-| CSS 绘制扩展 | CSS Painting API、`registerPaint()` | 专题待补 | W3C | 浏览器 |
-| 导出与捕获 | `toBlob()`、`toDataURL()`、`captureStream()` | 专题待补 | WHATWG | 浏览器 |
+| CSS 绘制扩展 | CSS Painting API、`registerPaint()` | 机制（见[图形与渲染](/parts/draw/)） | W3C | 浏览器 |
+| 导出与捕获 | `toBlob()`、`toDataURL()`、`captureStream()` | 机制（见[图形与渲染](/parts/draw/)） | WHATWG | 浏览器 |
 | 图像解码 | WebCodecs `ImageDecoder` | [音视频与语音](/parts/av/) | W3C | 浏览器 |
 | 管线钩子 | `PaintWorklet` 的 Worklet 机制 | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
 
@@ -154,7 +154,7 @@
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
 | 媒体播放 | `HTMLMediaElement`、`HTMLAudioElement`、`HTMLVideoElement`、`MediaError` | 专题待补 | WHATWG | 浏览器 |
-| 字幕与定时文本 | `TextTrack`、`TextTrackList`、`VTTCue` | 专题待补 | WHATWG | 浏览器 |
+| 字幕与定时文本 | `TextTrack`、`TextTrackList`、`VTTCue` | 机制（见[音视频与语音](/parts/av/)） | WHATWG | 浏览器 |
 | 设备采集 | Media Capture and Streams：`MediaDevices`、`MediaStream`、`MediaStreamTrack`、`getUserMedia()` | 专题待补 | W3C | 浏览器 |
 | 屏幕采集 | Screen Capture API：`getDisplayMedia()` | 专题待补 | W3C | 浏览器 |
 | 媒体录制 | MediaStream Recording：`MediaRecorder` | 专题待补 | W3C | 浏览器 |
@@ -162,7 +162,7 @@
 | 流媒体播放 | Media Source Extensions：`MediaSource`、`SourceBuffer` | 专题待补 | W3C | 浏览器 |
 | 内容保护 | Encrypted Media Extensions：`MediaKeys`、`MediaKeySession` | 专题待补 | W3C | 浏览器 |
 | 底层编解码 | WebCodecs：`VideoDecoder`、`VideoEncoder`、`AudioDecoder`、`AudioEncoder` | 专题待补 | W3C | 浏览器 |
-| 能力探测 | Media Capabilities API | 专题待补 | W3C | 浏览器 |
+| 能力探测 | Media Capabilities API | 机制（见[音视频与语音](/parts/av/)） | W3C | 浏览器 |
 | 播放模式 | Picture-in-Picture、Remote Playback | 专题待补 | WICG | 浏览器 |
 | 图像捕获 | Image Capture API | 专题待补 | W3C | 浏览器 |
 | 音频管线钩子 | `AudioWorklet` | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
@@ -178,14 +178,14 @@
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
 | 专用线程 | Web Workers：`Worker`、`DedicatedWorkerGlobalScope`、模块 Worker | 专题待补 | WHATWG | 混合 |
-| 共享线程 | `SharedWorker`、`SharedWorkerGlobalScope` | 专题待补 | WHATWG | 浏览器 |
+| 共享线程 | `SharedWorker`、`SharedWorkerGlobalScope` | 机制（见[并发、后台与推送](/parts/workers/)） | WHATWG | 浏览器 |
 | 网络与后台事件 | Service Worker：`ServiceWorkerContainer`、`ServiceWorkerRegistration`、`ServiceWorkerGlobalScope` | 专题待补 | W3C | 浏览器 |
 | 专用管线 | `AudioWorklet`、`PaintWorklet`、Worklet 基类 | 专题待补 | W3C | 浏览器 |
 | 跨页面协调 | `BroadcastChannel`、Web Locks：`navigator.locks` | 专题待补 | WHATWG / W3C | 浏览器 |
-| 上下文管理 | Clients API、`WindowClient.focus()`、通知点击与跳转 | 专题待补 | W3C | 浏览器 |
+| 上下文管理 | Clients API、`WindowClient.focus()`、通知点击与跳转 | 机制（见[并发、后台与推送](/parts/workers/)） | W3C | 浏览器 |
 | 后台能力 | Push API、Notifications API、Background Sync API | 专题待补 | W3C | 浏览器 |
 | PWA 与应用化 | Web App Manifest、`beforeinstallprompt`、`prompt()`、`file_handlers`、`protocol_handlers`、Window Controls Overlay | 专题待补 | W3C / 厂商 | 浏览器 |
-| 周期性后台任务 | Periodic Background Sync API | 专题待补 | W3C | 浏览器 |
+| 周期性后台任务 | Periodic Background Sync API | 机制（见[并发、后台与推送](/parts/workers/)） | W3C | 浏览器 |
 | 离线缓存 | Cache API | [数据存储与缓存](/parts/storage/) | W3C | 浏览器 |
 | 消息通信 | `postMessage()`、`MessageChannel` | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
 | 数据传递 | 结构化克隆、transferable objects | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |
@@ -204,7 +204,7 @@
 | 屏幕与电源 | Screen Orientation、Screen Wake Lock | 专题待补 | WHATWG / W3C | 浏览器 |
 | 系统集成 | Web Share、Contact Picker、Badging | 专题待补 | W3C / WICG | 浏览器 |
 | 支付与数字商品 | Payment Request、Payment Handler、Digital Goods | 专题待补 | W3C | 浏览器 |
-| 设备状态 | Battery Status API | 专题待补 | W3C | 浏览器 |
+| 设备状态 | Battery Status API | 机制（见[设备与传感器](/parts/device/)） | W3C | 浏览器 |
 | 摄像头与麦克风 | `MediaDevices`、`getUserMedia()`、`getDisplayMedia()` | [音视频与语音](/parts/av/) | W3C | 浏览器 |
 | 通知与推送 | Notifications API、Push API | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
 | 凭据与认证器 | Credential Management、Web Authentication | [密码学与身份](/parts/crypto/) | W3C | 混合 |
@@ -221,7 +221,7 @@
 | 结构化输出 | 基于 JSON Schema 的受约束输出、`expectedOutputs` | 专题待补 | 厂商 / WICG | 浏览器 |
 | 翻译 | `Translator`、`translate()` | 专题待补 | WICG | 浏览器 |
 | 摘要与文本处理 | `Summarizer`、`Proofreader` 等任务型接口 | 专题待补 | WICG / 厂商 | 浏览器 |
-| 本地格式化 | Known Formatters 类能力 | 专题待补 | 厂商 | 浏览器 |
+| 本地格式化 | Known Formatters 类能力 | 机制（见[浏览器内建 AI](/parts/ai/)） | 厂商 | 浏览器 |
 
 ### 10. 密码学与身份
 
@@ -229,8 +229,8 @@
 | --- | --- | --- | --- | --- |
 | 密码学 | Web Crypto：`crypto.getRandomValues()`、`SubtleCrypto`、`CryptoKey` | [密码学与身份](/parts/crypto/) | W3C | 全端 |
 | 身份认证 | Credential Management、Web Authentication（WebAuthn） | [密码学与身份](/parts/crypto/) | W3C | 混合 |
-| 联合登录 | Federated Credential Management（FedCM） | 专题待补 | WICG | 浏览器 |
-| 一次性口令 | WebOTP Service | 专题待补 | W3C | 浏览器 |
+| 联合登录 | Federated Credential Management（FedCM） | 机制（见[密码学与身份](/parts/crypto/)） | WICG | 浏览器 |
+| 一次性口令 | WebOTP Service | 机制（见[密码学与身份](/parts/crypto/)） | W3C | 浏览器 |
 
 ### 11. 安全模型
 
@@ -238,14 +238,14 @@
 | --- | --- | --- | --- | --- |
 | 来源隔离 | 同源策略、CORS、Origin 与 site 判定 | [安全模型](/parts/security/) | WHATWG / IETF | 全端 |
 | 安全上下文 | Secure Contexts、Mixed Content | [安全模型](/parts/security/) | W3C | 全端 |
-| 本地与内网访问 | Local Network Access、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | 专题待补 | WICG | 浏览器 |
-| 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | 专题待补 | W3C | 浏览器 |
+| 本地与内网访问 | Local Network Access、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | [安全模型](/parts/security/) | WICG | 浏览器 |
+| 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | [安全模型](/parts/security/) | W3C | 浏览器 |
 | 嵌入权限 | Permissions Policy | [安全模型](/parts/security/) | W3C | 浏览器 |
-| 用户操作前提 | User Activation、`navigator.userActivation` | 专题待补 | WHATWG | 浏览器 |
+| 用户操作前提 | User Activation、`navigator.userActivation` | [安全模型](/parts/security/) | WHATWG | 浏览器 |
 | 内容执行策略 | Content Security Policy、Subresource Integrity | [安全模型](/parts/security/) | W3C | 全端 |
 | DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | 专题待补 | W3C | 浏览器 |
 | 跨源隔离 | COOP、COEP、CORP | [安全模型](/parts/security/) | WHATWG / W3C | 浏览器 |
-| 第三方存储访问 | Storage Access API、Cookie 的 `SameSite` 与分区 | 专题待补 | WICG | 浏览器 |
+| 第三方存储访问 | Storage Access API、Cookie 的 `SameSite` 与分区 | [安全模型](/parts/security/) | WICG | 浏览器 |
 | 广告与隐私沙箱 | Privacy Sandbox：Topics、Attribution Reporting、Private State Token、Shared Storage | 专题待补 | W3C / WICG | 浏览器 |
 | 跨上下文通信 | `postMessage()` 的 origin 校验 | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
 
