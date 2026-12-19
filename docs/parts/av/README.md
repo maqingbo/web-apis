@@ -31,8 +31,11 @@ tier: T0
 
 ## 已有专题
 
-- [Audio](/parts/av/audio)
-- [Video](/parts/av/video)
+- [媒体元素与播放控制](/parts/av/media)
+- [设备采集与录制](/parts/av/capture)
+- [Web Audio](/parts/av/webaudio)
 - [Web Speech](/parts/av/speech)
-- [WebRTC（媒体与轨道侧）](/parts/av/webrtc)
+- [WebRTC](/parts/av/webrtc)
+- [流媒体与内容保护](/parts/av/mse)
+- [WebCodecs](/parts/av/webcodecs)
 - [设备与传感器](/parts/device/)

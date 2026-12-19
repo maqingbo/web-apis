@@ -154,25 +154,25 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 媒体播放 | `HTMLMediaElement`、`HTMLAudioElement`、`HTMLVideoElement`、`MediaError` | 专题待补 | WHATWG | 浏览器 |
-| 字幕与定时文本 | `TextTrack`、`TextTrackList`、`VTTCue` | 机制（见[音视频与语音](/parts/av/)） | WHATWG | 浏览器 |
-| 设备采集 | Media Capture and Streams：`MediaDevices`、`MediaStream`、`MediaStreamTrack`、`getUserMedia()` | 专题待补 | W3C | 浏览器 |
-| 屏幕采集 | Screen Capture API：`getDisplayMedia()` | 专题待补 | W3C | 浏览器 |
-| 媒体录制 | MediaStream Recording：`MediaRecorder` | 专题待补 | W3C | 浏览器 |
-| 音频处理 | Web Audio API：`AudioContext`、`AudioNode`、`AudioParam`、`AudioBuffer` | 专题待补 | W3C | 浏览器 |
-| 流媒体播放 | Media Source Extensions：`MediaSource`、`SourceBuffer` | 专题待补 | W3C | 浏览器 |
-| 内容保护 | Encrypted Media Extensions：`MediaKeys`、`MediaKeySession` | 专题待补 | W3C | 浏览器 |
-| 底层编解码 | WebCodecs：`VideoDecoder`、`VideoEncoder`、`AudioDecoder`、`AudioEncoder` | 专题待补 | W3C | 浏览器 |
-| 能力探测 | Media Capabilities API | 机制（见[音视频与语音](/parts/av/)） | W3C | 浏览器 |
-| 播放模式 | Picture-in-Picture、Remote Playback | 专题待补 | WICG | 浏览器 |
-| 图像捕获 | Image Capture API | 专题待补 | W3C | 浏览器 |
+| 媒体播放 | `HTMLMediaElement`、`HTMLAudioElement`、`HTMLVideoElement`、`MediaError` | [媒体元素与播放控制](/parts/av/media) | WHATWG | 浏览器 |
+| 字幕与定时文本 | `TextTrack`、`TextTrackList`、`VTTCue` | [媒体元素与播放控制](/parts/av/media) | WHATWG | 浏览器 |
+| 设备采集 | Media Capture and Streams：`MediaDevices`、`MediaStream`、`MediaStreamTrack`、`getUserMedia()` | [设备采集与录制](/parts/av/capture) | W3C | 浏览器 |
+| 屏幕采集 | Screen Capture API：`getDisplayMedia()` | [设备采集与录制](/parts/av/capture) | W3C | 浏览器 |
+| 媒体录制 | MediaStream Recording：`MediaRecorder` | [设备采集与录制](/parts/av/capture) | W3C | 浏览器 |
+| 音频处理 | Web Audio API：`AudioContext`、`AudioNode`、`AudioParam`、`AudioBuffer` | [Web Audio](/parts/av/webaudio) | W3C | 浏览器 |
+| 流媒体播放 | Media Source Extensions：`MediaSource`、`SourceBuffer` | [流媒体与内容保护](/parts/av/mse) | W3C | 浏览器 |
+| 内容保护 | Encrypted Media Extensions：`MediaKeys`、`MediaKeySession` | [流媒体与内容保护](/parts/av/mse) | W3C | 浏览器 |
+| 底层编解码 | WebCodecs：`VideoDecoder`、`VideoEncoder`、`AudioDecoder`、`AudioEncoder` | [WebCodecs](/parts/av/webcodecs) | W3C | 浏览器 |
+| 能力探测 | Media Capabilities API | [媒体元素与播放控制](/parts/av/media) | W3C | 浏览器 |
+| 播放模式 | Picture-in-Picture、Remote Playback | [媒体元素与播放控制](/parts/av/media) | WICG | 浏览器 |
+| 图像捕获 | Image Capture API | [设备采集与录制](/parts/av/capture) | W3C | 浏览器 |
 | 音频管线钩子 | `AudioWorklet` | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
-| 对等连接 | WebRTC：`RTCPeerConnection` | 专题待补 | W3C | 浏览器 |
-| 会话描述与候选 | `RTCSessionDescription`、`RTCIceCandidate`、SDP | 专题待补 | W3C / IETF | 浏览器 |
-| 媒体传输控制 | `RTCRtpSender`、`RTCRtpReceiver`、`RTCRtpTransceiver` | 专题待补 | W3C | 浏览器 |
-| 数据通道 | `RTCDataChannel` | 专题待补 | W3C | 浏览器 |
-| 统计与诊断 | `getStats()`、`RTCStats` | 专题待补 | W3C | 浏览器 |
-| 编码帧变换 | WebRTC Encoded Transform、Insertable Streams | 专题待补 | W3C | 浏览器 |
+| 对等连接 | WebRTC：`RTCPeerConnection` | [WebRTC](/parts/av/webrtc) | W3C | 浏览器 |
+| 会话描述与候选 | `RTCSessionDescription`、`RTCIceCandidate`、SDP | [WebRTC](/parts/av/webrtc) | W3C / IETF | 浏览器 |
+| 媒体传输控制 | `RTCRtpSender`、`RTCRtpReceiver`、`RTCRtpTransceiver` | [WebRTC](/parts/av/webrtc) | W3C | 浏览器 |
+| 数据通道 | `RTCDataChannel` | [WebRTC](/parts/av/webrtc) | W3C | 浏览器 |
+| 统计与诊断 | `getStats()`、`RTCStats` | [WebRTC](/parts/av/webrtc) | W3C | 浏览器 |
+| 编码帧变换 | WebRTC Encoded Transform、Insertable Streams | [WebRTC](/parts/av/webrtc) | W3C | 浏览器 |
 
 ### 7. 并发、后台与推送
 

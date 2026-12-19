@@ -186,10 +186,13 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/av/' },
-              { text: 'Audio', link: '/parts/av/audio' },
-              { text: 'Video', link: '/parts/av/video' },
+              { text: '媒体元素与播放控制', link: '/parts/av/media' },
+              { text: '设备采集与录制', link: '/parts/av/capture' },
+              { text: 'Web Audio', link: '/parts/av/webaudio' },
               { text: 'Web Speech', link: '/parts/av/speech' },
-              { text: 'WebRTC', link: '/parts/av/webrtc' }
+              { text: 'WebRTC', link: '/parts/av/webrtc' },
+              { text: '流媒体与内容保护', link: '/parts/av/mse' },
+              { text: 'WebCodecs', link: '/parts/av/webcodecs' }
             ]
           },
           {

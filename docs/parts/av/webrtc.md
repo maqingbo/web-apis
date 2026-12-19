@@ -1,5 +1,5 @@
 ---
-tier: T1
+tier: T2
 ---
 
 # WebRTC
