@@ -38,9 +38,15 @@ HTML 定义元素语义、解析算法和大量浏览器行为；DOM 定义节�
 
 ## 已有专题
 
-- [DOM Standard](/parts/document/DOM)
-- [DOM 基础笔记](/parts/document/domNotes)
-- [HTML](/parts/document/html)
-- [HTML DOM](/parts/document/htmlDOM)
-- [Web Animations 与 View Transitions](/parts/document/animation)
-- [事件](/parts/fundamentals/event)
+- [DOM](/parts/document/DOM)
+- [HTML 元素与语义](/parts/document/html)
+- [页面与窗口](/parts/document/navigation)
+- [动画](/parts/document/animation)
+- [拖放](/parts/document/dragdrop)
+- [CSSOM](/parts/document/cssom)
+- [界面模式](/parts/document/interfaceModes)
+- [Web Components](/parts/document/webcomponents)
+- [元素观察](/parts/document/observers)
+- [无障碍](/parts/document/a11y)
+- [事件模型](/parts/fundamentals/event)（正文之家在基础组）
+- [剪贴板](/parts/device/)（Clipboard API 正文之家在设备组）

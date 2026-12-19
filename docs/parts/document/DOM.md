@@ -4,234 +4,75 @@ tier: T1
 
 # DOM
 
-DOM 全称 Document Object Model（文档对象模型），定义了和平台无关的事件、节点树的模型等内容，它只是一种模型，DOM 规范是对这种模型的描述。它告诉我们该如何对文档进行访问和修改。这种模型适用于 HTML 和 XML 类型的文档。
+在 DOM 统一之前，各家浏览器用私有模型操作页面（IE 的 `document.all`、Netscape 的 `document.layers`），同一句代码换个浏览器就崩。**DOM（Document Object Model）**把文档抽象成一棵**与语言无关的节点树**——每个元素、文本、注释都是节点，用一套 `Node` / `Element` / `Document` 接口统一读写结构与内容；它不仅服务 HTML，也适用 XML/SVG，因此是几乎所有前端界面 API 的地基：HTML 在它之上扩展元素接口，事件模型挂在节点上，渲染引擎读取它。
 
-DOM 模型用一个树结构来表示一个文档，树的每个分支的终点都是一个节点 (node)，每个节点都是包含属性和方法的对象 (objects)。DOM 的方法 (methods) 让你可以用特定方式操作这个树，用这些方法你可以改变文档的结构、样式或者内容。节点可以关联上事件处理器，一旦某一事件被触发了，那些事件处理器就会被执行。
+**版本沿革**——W3C 时代按 Level 演进，后由 WHATWG 合并为单一 **DOM Standard（Living Standard），不再分 Level**（以 `dom.spec.whatwg.org` 为准）。今天不必"选版本"，但版本决定**哪些能力较晚进标准 → 兼容下限**：
 
-前端平时常说的 DOM 对象其实是通过 JS 对 DOM 规范 (API) 中具体接口 (interface) 的一种实现，**DOM 对象就是 JS 对象，也是使用原型继承，也拥有 JS 对象的其他特点**。
+| 阶段 | 主要新增 | 对今天的意义 |
+| --- | --- | --- |
+| Level 1（1998） | 核心节点树：`Node`/`Document`/`Element` | 基础模型，全平台无差异 |
+| Level 2 | 事件模型、CSS、遍历（`NodeIterator`/`TreeWalker`）、`Range` | 事件正文之家在[事件模型](/parts/fundamentals/event)，本页不重复 |
+| Level 3 | `querySelector`、XPath | 选择器系属较晚，极老环境需注意 |
 
-DOM 曾经使用 Level 来命名，一直到 Level 3，标准文件维护在 [w3c 网站](https://www.w3.org/TR/?title=dom)。Level 4 时修改为 DOM Standard，维护在 [WHATWG 网站](https://dom.spec.whatwg.org/)。
+**今天你通常会在这些地方用到它：**
 
-![](../../images/DOM/DOM-Level.png)
+- **查询与增删改节点**：`querySelector`、`appendChild`、`remove`、`cloneNode`。
+- **结构化遍历**：按顺序访问 `TreeWalker` / `NodeIterator`。
+- **富文本与选区**：用 `Range` / `Selection` 表示并操作一段内容。
+- **监听文档变化**：`MutationObserver` 异步观察子树、属性、文本变动。
+- 作为 HTML 元素接口、事件、Shadow DOM 的共同底座。
 
-DOM Standard 大致内容如下：
+## 主要接口
 
-1. Infrastructure 介绍了 DOM 标准中的一些基本概念和术语
-2. Events（事件）
-3. Aborting ongoing activities（终止正在进行的活动）
-4. Nodes（节点）
-5. Ranges（范围）
-6. Traversal（遍历）
-7. Sets（DOMTokenList）
-8. XPath（XML 路径语言）
-9.  XSLT（XSL 转换）
-10. Historical（历史：废弃的接口）
+| 领域 | 接口与方法 | 用来干什么 |
+| --- | --- | --- |
+| 节点类型 | `Node`、`Document`、`Element`、`CharacterData`（`Text`/`Comment`）、`DocumentFragment`、`DocumentType`、`ShadowRoot` | 构成文档树的节点种类；`Attr` 在 DOM4 起不再继承 Node，不建议依赖 |
+| 树结构 | `parentNode`、`childNodes`、`children`、`firstChild`、`nextSibling`、`contains()` | 表达父子/兄弟/后代关系（先序深度优先） |
+| 增删改 | `appendChild()`、`insertBefore()`、`removeChild()`、`replaceChildren()`、`remove()`、`cloneNode()` | 改变树的结构与内容 |
+| 查询 | `querySelector()`、`querySelectorAll()`、`getElementById()`、`matches()`、`closest()` | 按选择器/关系定位元素 |
+| 遍历 | `NodeIterator`、`TreeWalker`、`NodeFilter` | 按顺序迭代、筛选节点 |
+| 选区 | `Range`、`StaticRange`、`Selection` | 表示一段有起终点的文档内容 |
+| 变更观察 | `MutationObserver`、`MutationRecord` | 异步观察节点、属性、文本变化 |
 
-## 1. Infrastructure
+> 完整接口见 [MDN DOM API](https://developer.mozilla.org/zh-CN/docs/Web/API/Document_Object_Model)。DOM 的通用节点继承链如下，HTML 在其上扩展出 `HTMLElement` 家族（见 [HTML 元素与语义](/parts/document/html)）：
 
-**Trees**：
-
-主要讲了树的定义、特征，以及节点的特征、节点间的关系。定义了后面几个章节使用到的一些名词。
-
-- 所谓 tree 是一个有限层次的树形结构，遍历顺序为先序深度优先遍历；
-- tree 中的节点都是对象，上有父节点 (parent)，下有子节点 (children)；
-- 根节点 (root) 的 parent 是 null；
-- 如果节点 A 是 B 的子节点 (child)，或者 C 是 B 的子节点 (child) 而 A 是 C 的子节点 (child)，那么称作 A 是 B 的后代元素 (descendant)；
-- 当且仅当 A 是 B 的后代元素 (descendant) 时，节点 B 才称为节点 A 的祖先元素 (ancestor)；
-- 当且仅当 A 与 B 拥有同一个不为 null 的父节点时，A、B 节点互称为兄弟节点 (sibling)；
-- ......
-
-**Ordered sets**：todo
-
-**Selectors**：todo
-
-**Namespaces**：todo
-
-## 2. Events
-
-在 Web 中，事件的作用是给对象 (object) 发送信号，通知对象某件事情（请求、交互等）的发生，对象通过 EventTarget 对象上的 addEventListener 方法来观察到事件的发生，通过 removeEventListener 方法来取消观察（Web 请求事件还可以通过 AbortSignal 的 abort() 方法取消观察）。
-
-### 具体接口 (interface)
-
-**Event**：事件对象。表示事件本身，Event 对象提供了一些属性和方法，包含了事件本身的各种信息。Event 本身也是构造函数，可以用来生成新的实例，所有的事件都是这个对象的实例。
-
-```js
-const event = new Event(type, options);
-
-// 生成新实例
-// options 支持三个字段：composed、cancelable、bubbles
-const e = new Event('look', {'bubbles': true, 'cancelable': false})
+```text
+EventTarget            ← 一切可派发/监听事件的对象都源自它（见事件模型）
+  └ Node               ← 节点基类：nodeName/nodeType/树操作
+      ├ Document       ← 文档根（HTML 中实例即 document）
+      ├ Element        ← 元素（HTML→HTMLElement、SVG→SVGElement）
+      ├ CharacterData  ← Text / Comment / CDATASection
+      ├ DocumentFragment ← 轻量、不入主树、批量插入
+      └ DocumentType   ← <!DOCTYPE …>
 ```
 
-- Event.type 事件类型，不分大小写
-- Event.target 事件的原始触发节点
-- Event.currentTarget 事件当前通过的节点
-- Event.bubbles 是否可冒泡
-- Event.eventPhase 事件流所处阶段，0 到 4 分别表示没事件、捕获阶段、在 target、冒泡阶段
-- Event.cancelable 事件是否可取消
-- Event.cancelBubble 读写，是否可冒泡，是 Event.stopPropagation() 的历史别名
-- Event.composed 事件冒泡是否可以穿越 shadow dom 和常规 dom 的边界
-- Event.defaultPrevented 是否调用过 event.preventDefault() 取消事件
-- Event.returnValue 读写是否被取消，由 ie 引入为了兼容所以引入标准但不建议使用
-- Event.timeStamp 事件创建时的时间戳，相对于网页加载成功开始计算
-- Event.isTrusted 表示是由用户触发 (true) 还是脚本触发 (false)
+## 选型边界与兼容性
 
-**CustomEvent**：自定义事件对象。继承自 Event 对象，可自定义事件的信息，传递指定的数据。
+- 需要**通用节点模型、查询、遍历、选区、变更观察**：就是本页这套 DOM。
+- **HTML 标签专有的属性/方法、表单、`<template>`/`<dialog>`** → [HTML 元素与语义](/parts/document/html)。
+- **事件捕获/冒泡/委托** → [事件模型](/parts/fundamentals/event)（正文之家不在本页）。
+- **Shadow DOM 与自定义元素** → [Web Components](/parts/document/webcomponents)。
+- **兼容性**：核心节点树全平台一致；`querySelector`（Level 3 系）、`closest`、`replaceChildren`、`MutationObserver` 等是较晚进入标准的，现代浏览器普遍支持，面向极老环境才需检测或 polyfill。
 
-```js
-// 添加一个事件监听器
-obj.addEventListener("cat", function(event) { console.log(event) })
-// detail 表示自定义的数据
-const customEvent = new CustomEvent("cat", { "detail":{ "cute":true }})
-// 脚本触发事件
-obj.dispatchEvent(customEvent)
-```
+## 宿主作用域
 
-**EventTarget**：一个用来接收事件、创建侦听器的对象。
+- **Window**：完整可用。
+- **Worker**：**没有 DOM**——Dedicated/Shared/Service Worker 里都不存在 `document`、无法创建或查询节点。要处理 HTML 文本，回主线程，或用 `DOMParser`（仅 Window）。
+- **服务端运行时**：原生不提供；Node/Deno 需 `jsdom`、`linkedom`、`happy-dom` 等三方实现。
 
-由于 DOM 的节点都需要有接收事件的功能，所以 EventTarget 被设计在了 DOM 对象原型链的最末端。
+## 执行模型
 
-EventTarget 主要有三个方法：
+先记住一件事：改 DOM 的代码是**同步**的——浏览器执行到那一行就立刻去做，做完才执行下一行。所以 `el.remove()` 之后马上 `document.querySelector`，一定查不到；`appendChild` 一执行，节点就在树上了。**代价**：这类操作跑在"主线程"（页面负责响应点击、滚动、绘制的那条线）上，同步遍历或改动一大棵树会把页面卡住。
 
-- addEventListener()：绑定事件的监听函数
-- removeEventListener()：移除事件的监听函数
-- dispatchEvent()：触发事件
+唯一的异步在 **`MutationObserver`**：你观察的变化不会每改一下就立刻回调，浏览器先攒着，等到当前这段 JS 全跑完、在"微任务"（紧接当前代码结束后优先执行的一批小任务）里**一次性批量**通知你——所以它是异步，但延迟极低。停止观察用 `observer.disconnect()`；事件怎么中断属另一套，见[事件模型](/parts/fundamentals/event)。
 
-:::tip 注意
-dispatchEvent 方法触发的事件**同步执行**，用户触发的事件**异步执行**。
-:::
+## 资源与释放
 
-## 3. Aborting ongoing activities（终止正在进行的活动）
+要解决的是"页面里的东西会不会越占越多内存"。删掉的节点一般会自动回收——一旦它不在树上、也没有任何 JS 引用，浏览器就把它清掉。**坑在"引用还在"**：你 `remove` 了节点，却把它存在某个变量里、或给它绑的事件监听还没解绑、或某个闭包还抓着它，浏览器就**不敢回收**，形成所谓的"游离节点（detached）"，白占内存。`MutationObserver` 用完必须 `disconnect()`：它还在盯着目标子树，会让观察器和被观察节点都释放不掉。批量插入时先把节点放进 `DocumentFragment`、再整块插进文档，能少掉"每插一个就重算一次样式布局"的浪费。
 
-Promise 内部没有提供取消机制，但有时我们又确实需要用到取消机制，所以 DOM 中提供了 AbortController 控制器对象，允许你根据需要中止一个或多个 Web 请求。
+## 使用前提与边界
 
-目前 Fetch API 已经实现了这个规范。下面是 Promise 中使用控制器对象的一个示例：
+- **最大风险是注入**：`innerHTML`、`outerHTML`、`insertAdjacentHTML`、`DOMParser` 解析不可信内容会把其中的脚本/事件属性带进页面 → **XSS**。展示不可信文本一律用 `textContent`；必须插入 HTML 时先净化（sanitization）。
+- `document.domain`、跨 frame 访问 `contentWindow`/`contentDocument` 受同源策略约束（见安全模型）。
 
-```js
-const controller = new AbortController();
-const signal = controller.signal;
-
-startSpinner();
-
-request({ ..., signal })
-  .then(result => ...)
-  .catch(err => {
-    if (err.name === 'AbortError') return;
-    showUserErrorMessage();
-  })
-  .then(() => stopSpinner());
-
-// …
-
-controller.abort();
-```
-
-## 4. Nodes
-
-DOM 是一种访问和操作文档的 API。其中“文档”不仅限于 HTML 文档，适用于任何标记语言的文档。每个文档都可以表示为一个节点树 (Node Tree)，树中的一些节点 (Node) 可以有子节点 (children)，没有子节点的称为叶子节点 (leaves)。
-
-### Node Tree
-
-节点对象 (Node) 组成的 tree 就叫 Node Tree。
-
-节点有以下几种类型：
-
-- Document
-  - 所包含的节点在 Node Tree 中需要按以下顺序排列
-  1. 零个或多个 ProcessingInstruction / Comment 节点。
-  1. 零个或一个 DocumentType 节点.
-  1. 零个或多个 ProcessingInstruction / Comment 节点。
-  1. 零个或一个 Element 节点。
-  1. 零个或多个 ProcessingInstruction / Comment 节点。
-- DocumentFragment
-- Element
-  - 可包含零个或多个 Element / CharacterData 节点。
-- DocumentType
-- CharacterData
-- Attr
-  - 不能有子节点。
-
-根节点类型不同，组成的 Node Tree 的类型也不同。
-
-- **Document tree**：根节点 (root) 类型 document。
-- **Shadow tree**：根节点 (root) 类型是 document。
-
-### Mutation observers
-
-### 具体接口 (interface)
-
-**Node**：
-
-**Document**：
-
-**DocumentType**：
-
-**DocumentFragment**：
-
-**ShadowRoot**：
-
-**Element**：
-
-**CharacterData**：
-
-**Text**：
-
-**CDATASection**：
-
-**ProcessingInstruction**：
-
-**Comment**：
-
-## 5. Ranges
-
-StaticRange、Range 都表示一个 node tree 中有起点和终点的一段内容。通常用来选择和复制文档中的一段内容。
-
-### Boundary points（边界点）
-
-### 具体接口 (interface)
-
-**AbstractRange**：
-
-**StaticRange**：
-
-**Range**：
-
-## 6. Traversal
-
-迭代和筛选 node tree。
-
-### 具体接口 (interface)
-
-**NodeIterator**：
-
-**TreeWalker**：
-
-**NodeFilter**：
-
-## 7. Sets
-
-### 具体接口 (interface)
-
-**DOMTokenList**：
-
-## 8. XPath（XML 路径语言）
-
-XPath 的意思是 XML 路径语言。XPath 主要被用于 XSLT（XML 文档转换），也可用于定位文档元素。XPath 使用路径标识符通过层级结构来导航 XML 文档。它使用非 XML 语法，以致于它可以被用在 URIs 和 XML 属性值上。
-
-### 具体接口 (interface)
-
-**XPathResult**：
-
-**XPathExpression**：
-
-**XPathEvaluator**：
-
-## 9. XSLT（XSL 转换）
-
-XSL Transformations（XSLT）是一种用于将 XML 文档转换为其他 XML 文档的语言。
-
-### 具体接口 (interface)
-
-**XSLTProcessor**：
-
-## 10. Historical（历史：废弃的接口）
+> 解析字符串 ↔ 文档对象（`DOMParser`、`XMLSerializer`）是 DOM 的附属子项，本页点到为止。

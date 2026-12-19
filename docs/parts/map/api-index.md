@@ -86,19 +86,21 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| DOM 树与节点 | `Document`、`Node`、`Element`、`DocumentFragment` | [DOM](/parts/document/DOM)、[DOM 基础笔记](/parts/document/domNotes) | WHATWG | 浏览器 |
+| DOM 树与节点 | `Document`、`Node`、`Element`、`DocumentFragment` | [DOM](/parts/document/DOM) | WHATWG | 浏览器 |
 | 查询与遍历 | `querySelector()`、`NodeIterator`、`TreeWalker`、`Range`、`Selection` | [DOM](/parts/document/DOM) | WHATWG | 浏览器 |
-| HTML 元素与语义 | `HTMLElement`、各元素专用接口、`HTMLDialogElement` | [HTML](/parts/document/html)、[HTML DOM](/parts/document/htmlDOM) | WHATWG | 浏览器 |
-| 表单与原生校验 | `HTMLFormElement`、`HTMLInputElement`、Constraint Validation、`ValidityState` | [HTML DOM](/parts/document/htmlDOM) | WHATWG | 浏览器 |
-| 文档解析与序列化 | `DOMParser`、`XMLSerializer` | 专题待补 | WHATWG / W3C | 浏览器 |
+| HTML 元素与语义 | `HTMLElement`、各元素专用接口、`HTMLDialogElement` | [HTML 元素与语义](/parts/document/html) | WHATWG | 浏览器 |
+| 表单与原生校验 | `HTMLFormElement`、`HTMLInputElement`、Constraint Validation、`ValidityState` | [HTML 元素与语义](/parts/document/html) | WHATWG | 浏览器 |
+| 文档解析与序列化 | `DOMParser`、`XMLSerializer` | 机制（见 [DOM](/parts/document/DOM)） | WHATWG / W3C | 浏览器 |
 | 指针与键盘输入 | UI Events、Pointer Events、Keyboard Events、Input Events | [事件模型](/parts/fundamentals/event) | W3C | 浏览器 |
-| 拖放 | HTML Drag and Drop、`DataTransfer` | 专题待补 | WHATWG | 浏览器 |
+| 拖放 | HTML Drag and Drop、`DataTransfer` | [拖放](/parts/document/dragdrop) | WHATWG | 浏览器 |
 | 剪贴板 | Clipboard API、Clipboard Events | [设备与传感器](/parts/device/) | WICG | 浏览器 |
-| 样式接口 | CSSOM、`CSSStyleSheet`、`CSSRule`、`getComputedStyle()`、`matchMedia()` | 专题待补 | W3C | 浏览器 |
-| 页面与窗口 | `Window`、`Location`、History API、Navigation API | [文档与界面](/parts/document/) | WHATWG | 浏览器 |
-| 界面模式 | Fullscreen、Pointer Lock、Popover、View Transition | 专题待补 | W3C / WICG | 浏览器 |
-| 动画 | Web Animations API：`Animation`、`KeyframeEffect`、`Element.animate()` | 专题待补 | W3C | 浏览器 |
-| Web Components | Custom Elements、Shadow DOM、`HTMLTemplateElement` | 专题待补 | WHATWG / W3C | 浏览器 |
+| 样式接口 | CSSOM、`CSSStyleSheet`、`CSSRule`、`getComputedStyle()`、`matchMedia()` | [CSSOM](/parts/document/cssom) | W3C | 浏览器 |
+| 页面与窗口 | `Window`、`Location`、History API、Navigation API、Page Visibility | [页面与窗口](/parts/document/navigation) | WHATWG / W3C | 浏览器 |
+| 界面模式 | Fullscreen、Pointer Lock、Popover（View Transition 见动画页） | [界面模式](/parts/document/interfaceModes) | W3C / WICG | 浏览器 |
+| 动画 | Web Animations API、View Transitions：`Animation`、`KeyframeEffect`、`Element.animate()`、`startViewTransition()` | [动画](/parts/document/animation) | W3C | 浏览器 |
+| Web Components | Custom Elements、Shadow DOM、`HTMLTemplateElement` | [Web Components](/parts/document/webcomponents) | WHATWG / W3C | 浏览器 |
+| 元素观察 | `ResizeObserver`、`IntersectionObserver`（`MutationObserver` 见 [DOM](/parts/document/DOM)） | [元素观察](/parts/document/observers) | W3C | 浏览器 |
+| 无障碍 | WAI-ARIA、`ariaNotify()`、`inert`、焦点顺序 | [无障碍](/parts/document/a11y) | W3C | 浏览器 |
 | 无障碍 | WAI-ARIA、`ariaNotify()`、`inert`、焦点顺序与焦点可见性 | 专题待补 | W3C | 浏览器 |
 | 变更观察 | `MutationObserver` | [性能与观察](/parts/performance/) | WHATWG | 浏览器 |
 | 尺寸与可见性 | `ResizeObserver`、`IntersectionObserver`、Page Visibility | [性能与观察](/parts/performance/) | WHATWG / W3C | 浏览器 |

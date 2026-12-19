@@ -130,10 +130,15 @@ export default defineConfig({
             items: [
               { text: '概览', link: '/parts/document/' },
               { text: 'DOM', link: '/parts/document/DOM' },
-              { text: 'DOM 基础笔记', link: '/parts/document/domNotes' },
-              { text: 'HTML', link: '/parts/document/html' },
-              { text: 'HTML DOM', link: '/parts/document/htmlDOM' },
-              { text: '动画', link: '/parts/document/animation' }
+              { text: 'HTML 元素与语义', link: '/parts/document/html' },
+              { text: '页面与窗口', link: '/parts/document/navigation' },
+              { text: '动画', link: '/parts/document/animation' },
+              { text: '拖放', link: '/parts/document/dragdrop' },
+              { text: 'CSSOM', link: '/parts/document/cssom' },
+              { text: '界面模式', link: '/parts/document/interfaceModes' },
+              { text: 'Web Components', link: '/parts/document/webcomponents' },
+              { text: '元素观察', link: '/parts/document/observers' },
+              { text: '无障碍', link: '/parts/document/a11y' }
             ]
           },
           {
