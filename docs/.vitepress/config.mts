@@ -210,14 +210,22 @@ export default defineConfig({
             text: '设备与传感器',
             collapsed: false,
             items: [
-              { text: '概览', link: '/parts/device/' }
+              { text: '概览', link: '/parts/device/' },
+              { text: '地理位置', link: '/parts/device/geolocation' },
+              { text: '传感器与交互输入', link: '/parts/device/sensors' },
+              { text: '剪贴板', link: '/parts/device/clipboard' },
+              { text: '屏幕与电源', link: '/parts/device/screen-power' },
+              { text: '连接外部硬件', link: '/parts/device/peripherals' },
+              { text: '系统集成', link: '/parts/device/integration' }
             ]
           },
           {
             text: '浏览器内建 AI',
             collapsed: false,
             items: [
-              { text: '概览', link: '/parts/ai/' }
+              { text: '概览', link: '/parts/ai/' },
+              { text: '语言模型与推理', link: '/parts/ai/language-model' },
+              { text: '任务型模型接口', link: '/parts/ai/task-models' }
             ]
           }
         ]

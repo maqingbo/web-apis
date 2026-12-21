@@ -8,20 +8,20 @@ tier: T0
 
 > 这一类能力仍在快速演进：接口命名、所属标准组织和浏览器支持范围在各家之间并不一致。本页列出的是方向与已知接口名，实际可用性请以 MDN、BCD（browser-compat-data）和目标浏览器的发布说明为准。
 
-下面的 API 地图表示本分类计划覆盖的知识范围，不代表每一项都已经有独立文章。
+下面的 API 地图是本组相关的知识全景（含跨引）。末列「正文」标出该族正文之家：直接给本组页面即本组覆盖；`↗ [页面]` = 正文之家在别组，此处仅备查；`○ 机制` = 不立专题、只在概览讲。
 
 ## API 地图
 
-| 能力 | 主要接口与 API | 用途 |
-| --- | --- | --- |
-| 设备端语言模型 | `LanguageModel`、`create()`、`prompt()`、`promptStreaming()`、`availability()` | 在用户设备上完成生成、改写、抽取等文本任务 |
-| 可用性与会话管理 | `availability()`、`destroy()`、会话复用、上下文长度限制 | 判断能否调用、控制会话生命周期和内存占用 |
-| 模型下载与配额 | 权重下载触发、下载进度事件、存储配额、离线可用 | 模型体积远大于普通资源，需要显式设计下载与失败路径 |
-| 结构化输出 | JSON Schema 约束、`expectedOutputs` | 让模型返回可直接解析的结构而不是自由文本 |
-| 翻译 | `Translator`、`translate()`、语言对能力查询 | 本地完成文本翻译，避免上传用户输入 |
-| 摘要与文本处理 | `Summarizer`、`Proofreader` 等任务型接口 | 按任务类型提供固定输入输出的本地能力 |
-| 本地格式化 | Known Formatters 类能力、与 `Intl` 的关系 | 用模型生成符合语言习惯的格式化文本 |
-| 端侧视觉与语音 | 与 WebCodecs、Web Audio、`OffscreenCanvas` 组合的本地推理管线 | 图像与音频输入接入本地模型的边界处理 |
+| 能力 | 主要接口与 API | 用途 | 正文 |
+| --- | --- | --- | --- |
+| 设备端语言模型 | `LanguageModel`、`create()`、`prompt()`、`promptStreaming()`、`availability()` | 在用户设备上完成生成、改写、抽取等文本任务 | [语言模型与推理](/parts/ai/language-model) |
+| 可用性与会话管理 | `availability()`、`destroy()`、会话复用、上下文长度限制 | 判断能否调用、控制会话生命周期和内存占用 | [语言模型与推理](/parts/ai/language-model) |
+| 模型下载与配额 | 权重下载触发、下载进度事件、存储配额、离线可用 | 模型体积远大于普通资源，需要显式设计下载与失败路径 | [语言模型与推理](/parts/ai/language-model) |
+| 结构化输出 | JSON Schema 约束、`expectedOutputs` | 让模型返回可直接解析的结构而不是自由文本 | [语言模型与推理](/parts/ai/language-model) |
+| 翻译 | `Translator`、`translate()`、语言对能力查询 | 本地完成文本翻译，避免上传用户输入 | [任务型模型接口](/parts/ai/task-models) |
+| 摘要与文本处理 | `Summarizer`、`Proofreader` 等任务型接口 | 按任务类型提供固定输入输出的本地能力 | [任务型模型接口](/parts/ai/task-models) |
+| 本地格式化 | Known Formatters 类能力、与 `Intl` 的关系 | 用模型生成符合语言习惯的格式化文本 | ○ 机制 |
+| 端侧视觉与语音 | 与 WebCodecs、Web Audio、`OffscreenCanvas` 组合的本地推理管线 | 图像与音频输入接入本地模型的边界处理（展望，非独立接口） | ○ 机制 |
 
 ## 与其他 Web API 的差别
 
@@ -44,9 +44,9 @@ tier: T0
 
 ## 相关专题
 
-- [平台基础](/parts/fundamentals/)
-- [音频与视频](/parts/av/)
-- [图形绘制](/parts/draw/)
-- [服务端与系统底层](/parts/server/)
-- [安全与权限](/parts/security/)
+- [基础与数据模型](/parts/fundamentals/)
+- [音视频与语音](/parts/av/)
+- [图形与渲染](/parts/draw/)
+- [服务端与运行时](/parts/server/)
+- [安全模型](/parts/security/)
 - [API 总索引](/parts/map/api-index)

@@ -196,18 +196,18 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 地理位置 | Geolocation API、`navigator.geolocation` | 专题待补 | W3C | 浏览器 |
-| 剪贴板 | Clipboard API、Clipboard Events | 专题待补 | WICG | 浏览器 |
-| 设备方向与运动 | Device Orientation / Motion Events | 专题待补 | W3C | 浏览器 |
-| 通用传感器 | `Accelerometer`、`Gyroscope`、`Magnetometer`、`AmbientLightSensor` | 专题待补 | W3C | 浏览器 |
-| 外部硬件 | Web Bluetooth、WebUSB、WebHID、Web Serial、Web NFC | 专题待补 | W3C / WICG | 浏览器 |
-| 游戏与反馈 | Gamepad API、Vibration API | 专题待补 | W3C | 浏览器 |
-| 屏幕与电源 | Screen Orientation、Screen Wake Lock | 专题待补 | WHATWG / W3C | 浏览器 |
-| 系统集成 | Web Share、Contact Picker、Badging | 专题待补 | W3C / WICG | 浏览器 |
-| 支付与数字商品 | Payment Request、Payment Handler、Digital Goods | 专题待补 | W3C | 浏览器 |
+| 地理位置 | Geolocation API、`navigator.geolocation` | [地理位置](/parts/device/geolocation) | W3C | 浏览器 |
+| 剪贴板 | Clipboard API、Clipboard Events | [剪贴板](/parts/device/clipboard) | WICG | 浏览器 |
+| 设备方向与运动 | Device Orientation / Motion Events | [传感器与交互输入](/parts/device/sensors) | W3C | 浏览器 |
+| 通用传感器 | `Accelerometer`、`Gyroscope`、`Magnetometer`、`AmbientLightSensor` | [传感器与交互输入](/parts/device/sensors) | W3C | 浏览器 |
+| 外部硬件 | Web Bluetooth、WebUSB、WebHID、Web Serial、Web NFC | [连接外部硬件](/parts/device/peripherals) | W3C / WICG | 浏览器 |
+| 游戏与反馈 | Gamepad API、Vibration API | [传感器与交互输入](/parts/device/sensors) | W3C | 浏览器 |
+| 屏幕与电源 | Screen Orientation、Screen Wake Lock | [屏幕与电源](/parts/device/screen-power) | WHATWG / W3C | 浏览器 |
+| 系统集成 | Web Share、Contact Picker、Badging | [系统集成](/parts/device/integration) | W3C / WICG | 浏览器 |
+| 支付与数字商品 | Payment Request、Payment Handler、Digital Goods | [Payment Request](/parts/getData/payment) | W3C | 浏览器 |
 | 设备状态 | Battery Status API | 机制（见[设备与传感器](/parts/device/)） | W3C | 浏览器 |
-| 摄像头与麦克风 | `MediaDevices`、`getUserMedia()`、`getDisplayMedia()` | [音视频与语音](/parts/av/) | W3C | 浏览器 |
-| 通知与推送 | Notifications API、Push API | [并发、后台与推送](/parts/workers/) | W3C | 浏览器 |
+| 摄像头与麦克风 | `MediaDevices`、`getUserMedia()`、`getDisplayMedia()` | [设备采集与录制](/parts/av/capture) | W3C | 浏览器 |
+| 通知与推送 | Notifications API、Push API | [消息与推送](/parts/workers/push) | W3C | 浏览器 |
 | 凭据与认证器 | Credential Management、Web Authentication | [密码学与身份](/parts/crypto/) | W3C | 混合 |
 | 网络质量 | Network Information API | [网络与数据传输](/parts/getData/) | W3C | 浏览器 |
 
@@ -217,11 +217,11 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 设备端语言模型 | `LanguageModel`、`create()`、`prompt()` / `promptStreaming()`、`availability()` | 专题待补 | 厂商 / WICG | 浏览器 |
-| 模型下载与生命周期 | 模型权重下载、`destroy()`、配额与取消、离线可用性 | 专题待补 | 厂商 / WICG | 浏览器 |
-| 结构化输出 | 基于 JSON Schema 的受约束输出、`expectedOutputs` | 专题待补 | 厂商 / WICG | 浏览器 |
-| 翻译 | `Translator`、`translate()` | 专题待补 | WICG | 浏览器 |
-| 摘要与文本处理 | `Summarizer`、`Proofreader` 等任务型接口 | 专题待补 | WICG / 厂商 | 浏览器 |
+| 设备端语言模型 | `LanguageModel`、`create()`、`prompt()` / `promptStreaming()`、`availability()` | [语言模型与推理](/parts/ai/language-model) | 厂商 / WICG | 浏览器 |
+| 模型下载与生命周期 | 模型权重下载、`destroy()`、配额与取消、离线可用性 | [语言模型与推理](/parts/ai/language-model) | 厂商 / WICG | 浏览器 |
+| 结构化输出 | 基于 JSON Schema 的受约束输出、`expectedOutputs` | [语言模型与推理](/parts/ai/language-model) | 厂商 / WICG | 浏览器 |
+| 翻译 | `Translator`、`translate()` | [任务型模型接口](/parts/ai/task-models) | WICG | 浏览器 |
+| 摘要与文本处理 | `Summarizer`、`Proofreader` 等任务型接口 | [任务型模型接口](/parts/ai/task-models) | WICG / 厂商 | 浏览器 |
 | 本地格式化 | Known Formatters 类能力 | 机制（见[浏览器内建 AI](/parts/ai/)） | 厂商 | 浏览器 |
 
 ### 10. 密码学与身份
