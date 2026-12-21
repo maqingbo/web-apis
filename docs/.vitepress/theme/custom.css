@@ -50,3 +50,13 @@
 .vp-doc li + li {
   margin-top: 0.45em;
 }
+
+/**
+ * 正文列宽度：VitePress 无配置项，宽度写死在默认主题 VPDoc 的 scoped 样式里
+ * （`.VPDoc.has-aside .content-container[data-v-xxx]{max-width:688px}`，hash 每次构建变动，
+ * 不能靠它加特异性）。这里用 !important 压过原选择器特异性，把带 TOC 的正文列放宽到 800px。
+ * 父容器可用宽约 896px（1440 − sidebar 272 − aside 272），800 不会撞上限。要再调只改这一个值。
+ */
+.VPDoc.has-aside .content-container {
+  max-width: 800px !important;
+}
