@@ -257,7 +257,13 @@ export default defineConfig({
             text: '性能与观察',
             collapsed: false,
             items: [
-              { text: '概览', link: '/parts/performance/' }
+              { text: '概览', link: '/parts/performance/' },
+              { text: '渲染时机与调度', link: '/parts/performance/render-scheduling' },
+              { text: '页面生命周期与 BFCache', link: '/parts/performance/lifecycle-bfcache' },
+              { text: '性能时间轴与计时', link: '/parts/performance/timeline' },
+              { text: '导航与资源计时', link: '/parts/performance/navigation-resource' },
+              { text: '加载提速：Hints 与预渲染', link: '/parts/performance/loading-hints' },
+              { text: '核心体验指标', link: '/parts/performance/web-vitals' }
             ]
           }
         ]

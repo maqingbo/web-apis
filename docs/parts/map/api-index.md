@@ -254,18 +254,18 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 高精度时间 | High Resolution Time、`performance.now()`、`timeOrigin` | [性能与观察](/parts/performance/) | W3C | 全端 |
-| 自定义测量 | User Timing：`performance.mark()`、`measure()` | 专题待补 | W3C | 全端 |
-| 统一时间轴 | Performance Timeline、`PerformanceEntry`、`PerformanceObserver` | 专题待补 | W3C | 浏览器 |
-| 页面导航计时 | Navigation Timing、`PerformanceNavigationTiming` | 专题待补 | W3C | 浏览器 |
-| 资源请求计时 | Resource Timing、`PerformanceResourceTiming`、Server Timing | 专题待补 | W3C | 浏览器 |
-| 绘制体验指标 | Paint Timing、Largest Contentful Paint、Layout Instability | 专题待补 | W3C | 浏览器 |
-| 交互响应指标 | Event Timing（INP）、Long Tasks API、Long Animation Frames API | 专题待补 | W3C | 浏览器 |
-| 元素观察 | `MutationObserver`、`ResizeObserver`、`IntersectionObserver` | 专题待补 | WHATWG / W3C | 浏览器 |
-| 渲染时机与空闲调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Prioritized Task Scheduling | 专题待补 | W3C / WICG | 浏览器 |
-| 页面生命周期 | Page Visibility、`pageshow` / `pagehide`、freeze / resume、BFCache | 专题待补 | WHATWG / W3C | 浏览器 |
-| 内存与资源压力 | `measureUserAgentSpecificMemory()`、Pressure API | 专题待补 | W3C / WICG | 浏览器 |
-| 资源加载调度 | Resource Hints（`preload`、`preconnect`、`modulepreload`、`prefetch`）、Priority Hints（`fetchpriority`、`importance`）、Speculation Rules | 专题待补 | WHATWG / WICG | 浏览器 |
+| 高精度时间 | High Resolution Time、`performance.now()`、`timeOrigin` | [性能时间轴与计时](/parts/performance/timeline) | W3C | 全端 |
+| 自定义测量 | User Timing：`performance.mark()`、`measure()` | [性能时间轴与计时](/parts/performance/timeline) | W3C | 全端 |
+| 统一时间轴 | Performance Timeline、`PerformanceEntry`、`PerformanceObserver` | [性能时间轴与计时](/parts/performance/timeline) | W3C | 浏览器 |
+| 页面导航计时 | Navigation Timing、`PerformanceNavigationTiming` | [导航与资源计时](/parts/performance/navigation-resource) | W3C | 浏览器 |
+| 资源请求计时 | Resource Timing、`PerformanceResourceTiming`、Server Timing | [导航与资源计时](/parts/performance/navigation-resource) | W3C | 浏览器 |
+| 绘制体验指标 | Paint Timing、Largest Contentful Paint、Layout Instability | [核心体验指标](/parts/performance/web-vitals) | W3C | 浏览器 |
+| 交互响应指标 | Event Timing（INP）、Long Tasks API、Long Animation Frames API | [核心体验指标](/parts/performance/web-vitals) | W3C | 浏览器 |
+| 元素观察 | `MutationObserver`、`ResizeObserver`、`IntersectionObserver` | [元素观察](/parts/document/observers)（Resize/Intersection）、[DOM](/parts/document/DOM)（Mutation） | WHATWG / W3C | 浏览器 |
+| 渲染时机与空闲调度 | `requestAnimationFrame()`、`requestIdleCallback()`、Prioritized Task Scheduling | [渲染时机与调度](/parts/performance/render-scheduling) | W3C / WICG | 浏览器 |
+| 页面生命周期 | Page Visibility、`pageshow` / `pagehide`、freeze / resume、BFCache | [页面生命周期与 BFCache](/parts/performance/lifecycle-bfcache) | WHATWG / W3C | 浏览器 |
+| 内存与资源压力 | `measureUserAgentSpecificMemory()`、Pressure API | 机制（见[性能与观察](/parts/performance/)） | W3C / WICG | 浏览器 |
+| 资源加载调度 | Resource Hints（`preload`、`preconnect`、`modulepreload`、`prefetch`）、Priority Hints（`fetchpriority`、`importance`）、Speculation Rules | [加载提速：Hints 与预渲染](/parts/performance/loading-hints) | WHATWG / WICG | 浏览器 |
 
 ### 13. 服务端与运行时
 
