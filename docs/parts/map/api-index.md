@@ -178,15 +178,15 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 专用线程 | Web Workers：`Worker`、`DedicatedWorkerGlobalScope`、模块 Worker | 专题待补 | WHATWG | 混合 |
-| 共享线程 | `SharedWorker`、`SharedWorkerGlobalScope` | 机制（见[并发、后台与推送](/parts/workers/)） | WHATWG | 浏览器 |
-| 网络与后台事件 | Service Worker：`ServiceWorkerContainer`、`ServiceWorkerRegistration`、`ServiceWorkerGlobalScope` | 专题待补 | W3C | 浏览器 |
-| 专用管线 | `AudioWorklet`、`PaintWorklet`、Worklet 基类 | 专题待补 | W3C | 浏览器 |
-| 跨页面协调 | `BroadcastChannel`、Web Locks：`navigator.locks` | 专题待补 | WHATWG / W3C | 浏览器 |
-| 上下文管理 | Clients API、`WindowClient.focus()`、通知点击与跳转 | 机制（见[并发、后台与推送](/parts/workers/)） | W3C | 浏览器 |
-| 后台能力 | Push API、Notifications API、Background Sync API | 专题待补 | W3C | 浏览器 |
-| PWA 与应用化 | Web App Manifest、`beforeinstallprompt`、`prompt()`、`file_handlers`、`protocol_handlers`、Window Controls Overlay | 专题待补 | W3C / 厂商 | 浏览器 |
-| 周期性后台任务 | Periodic Background Sync API | 机制（见[并发、后台与推送](/parts/workers/)） | W3C | 浏览器 |
+| 专用线程 | Web Workers：`Worker`、`DedicatedWorkerGlobalScope`、模块 Worker | [Web Workers](/parts/workers/webworkers) | WHATWG | 混合 |
+| 共享线程 | `SharedWorker`、`SharedWorkerGlobalScope` | [Web Workers](/parts/workers/webworkers)（子节） | WHATWG | 浏览器 |
+| 网络与后台事件 | Service Worker：`ServiceWorkerContainer`、`ServiceWorkerRegistration`、`ServiceWorkerGlobalScope` | [Service Worker](/parts/workers/serviceworker) | W3C | 浏览器 |
+| 专用管线 | `AudioWorklet`、`PaintWorklet`、Worklet 基类 | 机制（见[并发、后台与推送](/parts/workers/)；用法见 Web Audio / Canvas） | W3C | 浏览器 |
+| 跨页面协调 | `BroadcastChannel`、Web Locks：`navigator.locks` | [消息通信](/parts/fundamentals/messaging)（BroadcastChannel）/ 机制（Web Locks 见概览） | WHATWG / W3C | 浏览器 |
+| 上下文管理 | Clients API、`WindowClient.focus()`、通知点击与跳转 | [Service Worker](/parts/workers/serviceworker) | W3C | 浏览器 |
+| 后台能力 | Push API、Notifications API、Background Sync API | [消息与推送](/parts/workers/push) | W3C | 浏览器 |
+| PWA 与应用化 | Web App Manifest、`beforeinstallprompt`、`prompt()`、`file_handlers`、`protocol_handlers`、Window Controls Overlay | [PWA 与应用化](/parts/workers/pwa) | W3C / 厂商 | 浏览器 |
+| 周期性后台任务 | Periodic Background Sync API | [消息与推送](/parts/workers/push) | W3C | 浏览器 |
 | 离线缓存 | Cache API | [数据存储与缓存](/parts/storage/) | W3C | 浏览器 |
 | 消息通信 | `postMessage()`、`MessageChannel` | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
 | 数据传递 | 结构化克隆、transferable objects | [基础与数据模型](/parts/fundamentals/) | WHATWG | 全端 |

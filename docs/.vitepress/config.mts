@@ -200,6 +200,8 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/workers/' },
+              { text: 'Web Workers', link: '/parts/workers/webworkers' },
+              { text: 'Service Worker', link: '/parts/workers/serviceworker' },
               { text: '消息与推送', link: '/parts/workers/push' },
               { text: 'PWA 与应用化', link: '/parts/workers/pwa' }
             ]
