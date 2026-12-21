@@ -276,7 +276,8 @@ export default defineConfig({
             text: '服务端与运行时',
             collapsed: false,
             items: [
-              { text: '概览', link: '/parts/server/' }
+              { text: '概览', link: '/parts/server/' },
+              { text: '运行时系统能力', link: '/parts/server/runtime-apis' }
             ]
           }
         ]

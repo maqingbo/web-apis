@@ -271,11 +271,11 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 环境变量 | `process.env`、`Bun.env`、`Deno.env`、运行时 bindings | 专题待补 | 厂商 | 运行时 |
-| 文件系统 I/O | `node:fs` / `node:fs/promises`、`Bun.file()`、`Deno.readTextFile()` | 专题待补 | 厂商 | 运行时 |
-| 底层网络套接字 | `node:net`、`node:dgram`、`Bun.listen()`、`Deno.connect()`、Workers `connect()` | 专题待补 | 厂商 | 运行时 |
-| 子进程管理 | `node:child_process`、`Bun.spawn()`、`Deno.Command` | 专题待补 | 厂商 | 运行时 |
-| 运行时互操作 | WinterTC 对齐的 Fetch、Streams、URL、TextEncoder / Decoder、Web Crypto、`AbortController` | 专题待补 | Ecma | 全端 |
+| 环境变量 | `process.env`、`Bun.env`、`Deno.env`、运行时 bindings | [运行时系统能力](/parts/server/runtime-apis) | 厂商 | 运行时 |
+| 文件系统 I/O | `node:fs` / `node:fs/promises`、`Bun.file()`、`Deno.readTextFile()` | [运行时系统能力](/parts/server/runtime-apis) | 厂商 | 运行时 |
+| 底层网络套接字 | `node:net`、`node:dgram`、`Bun.listen()`、`Deno.connect()`、Workers `connect()` | [运行时系统能力](/parts/server/runtime-apis) | 厂商 | 运行时 |
+| 子进程管理 | `node:child_process`、`Bun.spawn()`、`Deno.Command` | [运行时系统能力](/parts/server/runtime-apis) | 厂商 | 运行时 |
+| 运行时互操作 | WinterTC 对齐的 Fetch、Streams、URL、TextEncoder / Decoder、Web Crypto、`AbortController` | 机制（见[服务端与运行时](/parts/server/)） | Ecma | 全端 |
 
 ---
 

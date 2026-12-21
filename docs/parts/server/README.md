@@ -6,17 +6,17 @@ tier: T0
 
 浏览器之外的 JavaScript 运行时（Node.js、Bun、Deno、边缘运行时等）除了实现一部分 Web 标准 API，还提供访问操作系统能力的接口：环境变量、文件系统、底层套接字和子进程。这些能力大多来自运行时自身的模块，不属于 W3C / WHATWG 的浏览器标准，换一个运行时往往就要换一套写法。
 
-下面的 API 地图表示本分类计划覆盖的知识范围，不代表每一项都已经有独立文章。
+下面的 API 地图是本组相关的知识全景（含跨引）。末列「正文」标出该族正文之家：直接给本组页面即本组覆盖；`↗ [页面]` = 正文之家在别组，此处仅备查；`○ 机制` = 不立专题、只在概览讲。
 
 ## API 地图
 
-| 类型或能力 | 主要接口与 API | 用途 |
-| --- | --- | --- |
-| 环境变量 | `process.env`、`Bun.env`、`Deno.env`；边缘运行时多通过 bindings 注入配置 | 读取部署配置和密钥，避免把敏感值写进代码 |
-| 文件系统 I/O | `node:fs` / `node:fs/promises`、`Bun.file()`、`Deno.readTextFile()` | 读写本地文件、处理流式文件和静态资源 |
-| 底层网络套接字 | `node:net`、`node:dgram`、`Bun.listen()`、`Deno.connect()`、Workers `connect()` | 建立 TCP / UDP 连接，实现 HTTP 之外的协议客户端与服务端 |
-| 子进程管理 | `node:child_process`、`Bun.spawn()`、`Deno.Command` | 启动外部程序，管理标准输入输出、信号和退出状态 |
-| 运行时互操作 | WinterTC 推动对齐的 Web API：Fetch、Streams、URL、TextEncoder / TextDecoder、Web Crypto、`AbortController` | 让同一份代码在不同运行时里保持一致行为 |
+| 类型或能力 | 主要接口与 API | 用途 | 正文 |
+| --- | --- | --- | --- |
+| 环境变量 | `process.env`、`Bun.env`、`Deno.env`；边缘运行时多通过 bindings 注入配置 | 读取部署配置和密钥，避免把敏感值写进代码 | [运行时系统能力](/parts/server/runtime-apis) |
+| 文件系统 I/O | `node:fs` / `node:fs/promises`、`Bun.file()`、`Deno.readTextFile()` | 读写本地文件、处理流式文件和静态资源 | [运行时系统能力](/parts/server/runtime-apis) |
+| 底层网络套接字 | `node:net`、`node:dgram`、`Bun.listen()`、`Deno.connect()`、Workers `connect()` | 建立 TCP / UDP 连接，实现 HTTP 之外的协议客户端与服务端 | [运行时系统能力](/parts/server/runtime-apis) |
+| 子进程管理 | `node:child_process`、`Bun.spawn()`、`Deno.Command` | 启动外部程序，管理标准输入输出、信号和退出状态 | [运行时系统能力](/parts/server/runtime-apis) |
+| 运行时互操作 | WinterTC 推动对齐的 Web API：Fetch、Streams、URL、TextEncoder / TextDecoder、Web Crypto、`AbortController` | 让同一份代码在不同运行时里保持一致行为 | ○ 机制（见下「与浏览器 API 的边界」） |
 
 ## 与浏览器 API 的边界
 
@@ -38,7 +38,7 @@ WinterTC 是 Ecma International 下推动 Web 运行时互操作的技术委员�
 
 ## 相关专题
 
-- [平台基础](/parts/fundamentals/)
+- [基础与数据模型](/parts/fundamentals/)
 - [网络与数据传输](/parts/getData/)
 - [字节与内存](/parts/fundamentals/memory)
-- [安全与权限](/parts/security/)
+- [安全模型](/parts/security/)
