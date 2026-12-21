@@ -238,7 +238,9 @@ export default defineConfig({
             text: '密码学与身份',
             collapsed: false,
             items: [
-              { text: '概览', link: '/parts/crypto/' }
+              { text: '概览', link: '/parts/crypto/' },
+              { text: 'Web Crypto', link: '/parts/crypto/webcrypto' },
+              { text: '身份与凭据', link: '/parts/crypto/identity' }
             ]
           },
           {
@@ -246,6 +248,8 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '概览', link: '/parts/security/' },
+              { text: 'Trusted Types', link: '/parts/security/trusted-types' },
+              { text: '本地与内网访问', link: '/parts/security/lna' },
               { text: '广告与隐私', link: '/parts/security/privacy' }
             ]
           },

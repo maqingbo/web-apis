@@ -228,10 +228,10 @@
 
 | 主题 | 关键接口 | 正文 | 来源 | 跨端 |
 | --- | --- | --- | --- | --- |
-| 密码学 | Web Crypto：`crypto.getRandomValues()`、`SubtleCrypto`、`CryptoKey` | [密码学与身份](/parts/crypto/) | W3C | 全端 |
-| 身份认证 | Credential Management、Web Authentication（WebAuthn） | [密码学与身份](/parts/crypto/) | W3C | 混合 |
-| 联合登录 | Federated Credential Management（FedCM） | 机制（见[密码学与身份](/parts/crypto/)） | WICG | 浏览器 |
-| 一次性口令 | WebOTP Service | 机制（见[密码学与身份](/parts/crypto/)） | W3C | 浏览器 |
+| 密码学 | Web Crypto：`crypto.getRandomValues()`、`SubtleCrypto`、`CryptoKey` | [Web Crypto](/parts/crypto/webcrypto) | W3C | 全端 |
+| 身份认证 | Credential Management、Web Authentication（WebAuthn） | [身份与凭据](/parts/crypto/identity) | W3C | 混合 |
+| 联合登录 | Federated Credential Management（FedCM） | [身份与凭据](/parts/crypto/identity)（子项） | WICG | 浏览器 |
+| 一次性口令 | WebOTP Service | [身份与凭据](/parts/crypto/identity)（子项） | W3C | 浏览器 |
 
 ### 11. 安全模型
 
@@ -239,16 +239,16 @@
 | --- | --- | --- | --- | --- |
 | 来源隔离 | 同源策略、CORS、Origin 与 site 判定 | [安全模型](/parts/security/) | WHATWG / IETF | 全端 |
 | 安全上下文 | Secure Contexts、Mixed Content | [安全模型](/parts/security/) | W3C | 全端 |
-| 本地与内网访问 | Local Network Access、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | [安全模型](/parts/security/) | WICG | 浏览器 |
+| 本地与内网访问 | Local Network Access、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | [本地与内网访问](/parts/security/lna) | WICG | 浏览器 |
 | 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | [安全模型](/parts/security/) | W3C | 浏览器 |
 | 嵌入权限 | Permissions Policy | [安全模型](/parts/security/) | W3C | 浏览器 |
 | 用户操作前提 | User Activation、`navigator.userActivation` | [安全模型](/parts/security/) | WHATWG | 浏览器 |
 | 内容执行策略 | Content Security Policy、Subresource Integrity | [安全模型](/parts/security/) | W3C | 全端 |
-| DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | 专题待补 | W3C | 浏览器 |
+| DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | [Trusted Types](/parts/security/trusted-types) | W3C | 浏览器 |
 | 跨源隔离 | COOP、COEP、CORP | [安全模型](/parts/security/) | WHATWG / W3C | 浏览器 |
-| 第三方存储访问 | Storage Access API、Cookie 的 `SameSite` 与分区 | [安全模型](/parts/security/) | WICG | 浏览器 |
-| 广告与隐私沙箱 | Privacy Sandbox：Topics、Attribution Reporting、Private State Token、Shared Storage | 专题待补 | W3C / WICG | 浏览器 |
-| 跨上下文通信 | `postMessage()` 的 origin 校验 | [基础与数据模型](/parts/fundamentals/) | WHATWG | 混合 |
+| 第三方存储访问 | Storage Access API、Cookie 的 `SameSite` 与分区 | [广告与隐私](/parts/security/privacy)（子项） | WICG | 浏览器 |
+| 广告与隐私沙箱 | Privacy Sandbox：Topics、Attribution Reporting、Private State Token、Shared Storage | [广告与隐私](/parts/security/privacy) | W3C / WICG | 浏览器 |
+| 跨上下文通信 | `postMessage()` 的 origin 校验 | [消息通信](/parts/fundamentals/messaging) | WHATWG | 混合 |
 
 ### 12. 性能与观察
 

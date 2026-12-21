@@ -10,19 +10,22 @@ Web API 的可用性受到浏览器安全模型约束。接口存在并不表示
 
 ## API 与机制地图
 
-| 领域 | 主要接口、策略与机制 | 作用 |
-| --- | --- | --- |
-| 来源隔离 | 同源策略、CORS、Origin、site | 限制不同来源之间读取数据和操作对象 |
-| 安全上下文 | Secure Contexts、Mixed Content | 将敏感能力限制在 HTTPS 等可信环境并阻止不安全资源 |
-| 本地与内网访问 | Local Network Access（原 Private Network Access）、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | 阻止公网页面静默访问用户本机与内网服务，已影响 Fetch、XHR 与后续的 WebSocket |
-| 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | 查询部分受保护能力的授权状态和变化 |
-| 嵌入权限 | Permissions Policy | 控制当前页面和 iframe 可以使用哪些能力 |
-| 用户操作 | User Activation API、`navigator.userActivation` | 判断调用是否由近期真实用户操作触发 |
-| 内容执行策略 | Content Security Policy、Subresource Integrity | 限制资源加载和脚本执行，校验外部资源完整性 |
-| DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | 把危险 DOM 注入点限制为经过策略处理的值 |
-| 跨上下文通信 | `postMessage()`、Channel Messaging、Broadcast Channel | 在窗口和 Worker 之间通信，需要验证来源和消息结构 |
-| 跨源隔离 | COOP、COEP、CORP、CORS | 隔离浏览上下文和资源，启用 SharedArrayBuffer 等能力 |
-| 第三方存储 | Storage Access API、Cookie 属性 | 管理嵌入场景下受隐私策略限制的存储访问 |
+末列「正文」：`○ 机制（本页）` = 透镜机制，只在概览讲、不立专题；直接给本组页面 = 已破格成页；`↗ [页面]` = 正文之家在别组。
+
+| 领域 | 主要接口、策略与机制 | 作用 | 正文 |
+| --- | --- | --- | --- |
+| 来源隔离 | 同源策略、CORS、Origin、site | 限制不同来源之间读取数据和操作对象 | ○ 机制（本页） |
+| 安全上下文 | Secure Contexts、Mixed Content | 将敏感能力限制在 HTTPS 等可信环境并阻止不安全资源 | ○ 机制（本页） |
+| 本地与内网访问 | Local Network Access（原 Private Network Access）、`targetAddressSpace`、`Access-Control-Allow-Private-Network`、`treat-as-public-address` | 阻止公网页面静默访问用户本机与内网服务，已影响 Fetch、XHR 与后续的 WebSocket | [本地与内网访问](/parts/security/lna) |
+| 权限查询 | Permissions API：`navigator.permissions`、`PermissionStatus` | 查询部分受保护能力的授权状态和变化 | ○ 机制（本页） |
+| 嵌入权限 | Permissions Policy | 控制当前页面和 iframe 可以使用哪些能力 | ○ 机制（本页） |
+| 用户操作 | User Activation API、`navigator.userActivation` | 判断调用是否由近期真实用户操作触发 | ○ 机制（本页） |
+| 内容执行策略 | Content Security Policy、Subresource Integrity | 限制资源加载和脚本执行，校验外部资源完整性 | ○ 机制（本页） |
+| DOM 注入防护 | Trusted Types、`TrustedHTML`、`TrustedScriptURL` | 把危险 DOM 注入点限制为经过策略处理的值 | [Trusted Types](/parts/security/trusted-types) |
+| 跨上下文通信 | `postMessage()`、Channel Messaging、Broadcast Channel | 在窗口和 Worker 之间通信，需要验证来源和消息结构 | ↗ [消息通信](/parts/fundamentals/messaging) |
+| 跨源隔离 | COOP、COEP、CORP、CORS | 隔离浏览上下文和资源，启用 SharedArrayBuffer 等能力 | ○ 机制（本页） |
+| 第三方存储 | Storage Access API、Cookie 属性 | 管理嵌入场景下受隐私策略限制的存储访问 | [广告与隐私](/parts/security/privacy)（子项） |
+| 广告与隐私沙箱 | Topics、Attribution Reporting、Private State Token、Shared Storage、Fenced Frames | 迁移或替代第三方 Cookie 的跨站追踪与广告能力 | [广告与隐私](/parts/security/privacy) |
 
 ## 使用原则
 
