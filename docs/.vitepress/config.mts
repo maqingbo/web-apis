@@ -98,6 +98,7 @@ export default defineConfig({
       { text: '总览', link: '/parts/map/' },
       { text: 'API 总索引', link: '/parts/map/api-index' },
       { text: '其他机制', link: '/parts/map/misc' },
+      { text: 'Web API 怎么演进', link: '/parts/map/api-evolution' },
       {
         text: '基础',
         collapsed: false,
